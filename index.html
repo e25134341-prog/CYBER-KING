@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WOLF CROWN INTELLIGENCE — PRO</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WOLF CROWN" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#04060c" />
+  <link id="favIcon" rel="icon" href="" />
+  <link id="appleIcon" rel="apple-touch-icon" href="" />
+  <link id="appManifest" rel="manifest" href="" />
+  <style>
+    :root{--bg:#04060c;--bg2:#080c17;--card:rgba(12,18,32,.92);--card2:rgba(19,28,48,.9);--border:rgba(148,163,184,.16);--hi:rgba(56,189,248,.45);--text:#f1f5f9;--muted:#94a3b8;--gold:#f59e0b;--orange:#f97316;--accent:#38bdf8;--long:#10b981;--long-bg:rgba(16,185,129,.16);--short:#ef4444;--short-bg:rgba(239,68,68,.18);--tp:#14b8a6;--warn-bg:rgba(245,158,11,.15)}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    body{background:radial-gradient(circle at top,#111827 0%,#04060c 60%);color:var(--text);min-height:100vh;padding-bottom:74px;overflow-x:hidden}
+    header{position:sticky;top:0;z-index:45;background:rgba(6,9,18,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:9px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand-avatar{width:42px;height:42px;border-radius:11px;object-fit:cover;border:1.5px solid rgba(226,232,240,.55);box-shadow:0 0 18px rgba(255,255,255,.14);background:#05070d}
+    .brand h1{font-size:.96rem;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .brand small{display:block;color:var(--muted);font-size:.69rem}
+    .controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .pill{font-size:.71rem;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.live{background:var(--long);box-shadow:0 0 9px var(--long)}.dot.err{background:var(--short)}
+    select,input,button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:.81rem;outline:none}
+    button{cursor:pointer;font-weight:600;transition:.15s}button:hover{border-color:var(--accent)}
+    .btn-primary{background:linear-gradient(135deg,#0284c7,#2563eb);border:none;color:#fff}
+    .btn-gold{background:linear-gradient(135deg,#d97706,#b45309);border:none;color:#fff}
+    .btn-danger{background:linear-gradient(135deg,#dc2626,#991b1b);border:none;color:#fff}
+    .btn-install{display:none;background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff}
+    .ticker-strip{display:flex;gap:10px;overflow-x:auto;padding:6px 14px;background:#060a14;border-bottom:1px solid var(--border);font-size:.75rem;white-space:nowrap}
+    .ticker-item{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+    .ticker-item:hover{border-color:var(--accent);background:rgba(56,189,248,.1)}
+    .top-tabs{display:flex;gap:6px;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto}
+    .tab-btn{padding:7px 13px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--muted);white-space:nowrap;font-size:.81rem}
+    .tab-btn.active{background:var(--card2);border-color:var(--hi);color:var(--accent)}
+    main{max-width:1480px;margin:0 auto;padding:11px}
+    .view{display:none}.view.active{display:block}
+    .card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:11px;box-shadow:0 8px 28px rgba(0,0,0,.38)}
+    .card-title{font-size:.89rem;font-weight:700;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:11px}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+    .grid-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+    .stat-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+    .stat-label{font-size:.67rem;color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
+    .stat-val{font-size:.96rem;font-weight:700;font-variant-numeric:tabular-nums}
+    .badge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:.7rem;font-weight:700;text-transform:uppercase}
+    .b-long{background:var(--long-bg);color:var(--long);border:1px solid rgba(16,185,129,.35)}
+    .b-short{background:var(--short-bg);color:var(--short);border:1px solid rgba(239,68,68,.35)}
+    .b-wait{background:var(--warn-bg);color:var(--gold);border:1px solid rgba(245,158,11,.35)}
+    .b-info{background:rgba(56,189,248,.14);color:var(--accent);border:1px solid rgba(56,189,248,.35)}
+    .guard-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;margin-bottom:11px;border:1px solid var(--border);background:var(--card2);transition:.25s}
+    .guard-banner.safe{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+    .guard-banner.warn{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.14)}
+    .guard-banner.danger{border-color:#ef4444;background:rgba(239,68,68,.24);animation:pulseAlert 1.2s infinite}
+    @keyframes pulseAlert{0%,100%{box-shadow:0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 22px rgba(239,68,68,.55)}}
+    .chart-shell{position:relative;background:#020408;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 12px 38px rgba(0,0,0,.65)}
+    .chart-shell.fullscreen{position:fixed;inset:0;z-index:100;border-radius:0;border:none;display:flex;flex-direction:column}
+    .chart-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;background:#070b14;border-bottom:1px solid var(--border);font-size:.76rem}
+    .tf-pills{display:flex;gap:3px;flex-wrap:wrap}
+    .tf-pill{padding:4px 7px;border-radius:6px;font-size:.71rem;background:transparent;border:1px solid transparent;color:var(--muted)}
+    .tf-pill.active{background:rgba(56,189,248,.16);border-color:var(--accent);color:var(--accent)}
+    .chart-toggles{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .chart-toggles label{display:inline-flex;align-items:center;gap:4px;color:var(--muted);cursor:pointer;font-size:.72rem}
+    canvas.main-chart{width:100%;height:495px;display:block;touch-action:none;cursor:crosshair}
+    .chart-shell.fullscreen canvas.main-chart{height:calc(100vh - 82px);flex:1}
+    .funnel-step{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(15,23,42,.75);border-left:3px solid var(--accent);font-size:.78rem}
+    .funnel-step.bull{border-left-color:var(--long)}.funnel-step.bear{border-left-color:var(--short)}.funnel-step.neut{border-left-color:var(--gold)}
+    .prob-bar{height:9px;border-radius:999px;background:var(--card2);overflow:hidden;display:flex;margin:7px 0}
+    .prob-long{background:var(--long);height:100%}.prob-wait{background:#475569;height:100%}.prob-short{background:var(--short);height:100%}
+    .table-wrap{overflow-x:auto;max-height:450px;overflow-y:auto}
+    table{width:100%;border-collapse:collapse;font-size:.79rem}
+    th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+    th{color:var(--muted);font-size:.69rem;text-transform:uppercase;position:sticky;top:0;background:#0a101e;z-index:2}
+    tr.click-row{cursor:pointer}tr.click-row:hover{background:rgba(56,189,248,.09)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.muted{color:var(--muted);font-size:.76rem}
+    .alert-item{padding:9px 11px;border-radius:9px;background:var(--card2);border-left:3px solid var(--accent);margin-bottom:7px;font-size:.79rem}
+    .alert-item.long{border-left-color:var(--long)}.alert-item.short{border-left-color:var(--short)}.alert-item.warn{border-left-color:var(--gold)}
+    .progress-bar{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:10px;display:none}
+    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#f97316,#38bdf8);transition:width .2s}
+    .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(8,12,23,.97);backdrop-filter:blur(10px);border-top:1px solid var(--border);justify-content:space-around;padding:6px 0}
+    .bottom-nav button{background:none;border:none;color:var(--muted);font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px}
+    .bottom-nav button.active{color:var(--accent)}
+    @media(max-width:760px){.top-tabs{display:none}.bottom-nav{display:flex}canvas.main-chart{height:410px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="headerAvatar" class="brand-avatar" alt="WOLF" />
+      <div><h1>WOLF CROWN INTELLIGENCE</h1><small>ICT/SMC • Live Reversal Guard • Bigger Picture • 400+ Pairs</small></div>
+    </div>
+    <div class="controls">
+      <span class="pill"><span class="dot" id="connDot"></span><span id="connText">Bağlanır...</span></span>
+      <input type="text" id="pairSearchInput" placeholder="Cütlük axtar (400+)..." style="width:142px;" list="allPairsDatalist" />
+      <datalist id="allPairsDatalist"></datalist>
+      <select id="symbolSelect" style="max-width:165px;"><option value="PAXGUSDT" selected>PAXGUSDT (Qızıl / XAU)</option><option value="BTCUSDT">BTCUSDT</option></select>
+      <button class="btn-primary" id="refreshBtn">Yenilə</button>
+      <button class="btn-install" id="installBtn">📲 Quraşdır</button>
+    </div>
+  </header>
+
+  <div class="ticker-strip" id="tickerStrip"><span class="muted">Canlı bazar lenti yüklənir...</span></div>
+
+  <nav class="top-tabs">
+    <button class="tab-btn active" data-view="chartView">📈 Canlı Terminal & Reversal Guard</button>
+    <button class="tab-btn" data-view="scannerView">🌐 Bütün Cütlüklər Skaneri (400+)</button>
+    <button class="tab-btn" data-view="indicatorsView">📐 18 İndikator & 9 TF Matrisi</button>
+    <button class="tab-btn" data-view="orderflowView">🔥 Order Flow & Heatmap</button>
+    <button class="tab-btn" data-view="opsView">⚙️ Sessiya, Bildiriş, Loqo & Backtest</button>
+  </nav>
+
+  <main>
+    <section id="chartView" class="view active">
+      <div class="guard-banner" id="liveGuardBanner">
+        <div>
+          <div style="font-weight:800;font-size:.9rem;" id="liveGuardTitle">🛡️ CANLI SİQNAL MÜHAFİZƏÇİSİ: Hazırdır</div>
+          <div class="muted" id="liveGuardSub">LONG/SHORT aktiv olduqda istiqamət dəyişərsə dərhal "Yanıldım — Əməliyyatı Bağla" xəbərdarlığı verilir.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-primary" id="trackSignalBtn">📌 Cari Siqnalı İzlə</button>
+          <button class="btn-danger" id="closeGuardBtn" style="display:none;">✕ Bağladım</button>
+        </div>
+      </div>
+
+      <div class="chart-shell" id="chartShell">
+        <div class="chart-bar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <b id="chartTitleBadge" style="color:var(--gold);">PAXGUSDT (QIZIL) • M5</b>
+            <span class="badge b-wait" id="chartSignalBadge">YÜKLƏNİR</span>
+            <span class="badge b-info" id="setupGradeBadge">Setup: --</span>
+            <span class="badge b-info" id="htfAlignBadge">HTF: --</span>
+            <span class="mono muted" id="chartHoverOhlc">Kursoru şamların üzərinə gətirin</span>
+          </div>
+          <div class="tf-pills" id="tfPills">
+            <button class="tf-pill" data-tf="1m">M1</button><button class="tf-pill active" data-tf="5m">M5</button><button class="tf-pill" data-tf="15m">M15</button><button class="tf-pill" data-tf="30m">M30</button><button class="tf-pill" data-tf="1h">H1</button><button class="tf-pill" data-tf="4h">H4</button><button class="tf-pill" data-tf="1d">D1</button><button class="tf-pill" data-tf="1w">W1</button><button class="tf-pill" data-tf="1M">MN1</button>
+          </div>
+          <div class="chart-toggles">
+            <label><input type="checkbox" id="tgZones" checked /> OB/FVG/LiQ/BOS</label>
+            <label><input type="checkbox" id="tgTpSl" checked /> TP/SL Qutuları</label>
+            <label><input type="checkbox" id="tgRoute" checked /> Narıncı Marşrut</label>
+            <label><input type="checkbox" id="tgGhost" checked /> Ghost Şam</label>
+            <label><input type="checkbox" id="tgCone" checked /> ATR Konusu</label>
+            <label><input type="checkbox" id="tgEma" checked /> EMA/POC</label>
+            <select id="candleZoomSel"><option value="45">45</option><option value="75" selected>75</option><option value="120">120</option></select>
+            <button id="fullscreenBtn">⛶ Tam Ekran</button>
+          </div>
+        </div>
+        <canvas id="mainChartCanvas" class="main-chart"></canvas>
+      </div>
+
+      <div class="grid-2" style="margin-top:11px;">
+        <div class="card">
+          <div class="card-title"><span>Növbəti Şam Proqnozu & Risk Planı</span><span class="badge b-info" id="candleCountdown">Şam: --:--</span></div>
+          <div class="prob-bar"><div class="prob-long" id="barLong" style="width:33%"></div><div class="prob-wait" id="barWait" style="width:34%"></div><div class="prob-short" id="barShort" style="width:33%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:9px;">
+            <span style="color:var(--long);font-weight:700;" id="lblLongProb">LONG: --%</span>
+            <span class="muted" id="lblUncert">Qeyri-müəyyənlik: --%</span>
+            <span style="color:var(--short);font-weight:700;" id="lblShortProb">SHORT: --%</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:9px;">
+            <div class="stat-box"><div class="stat-label">Güclü Yüksəliş</div><div class="stat-val" style="color:var(--long);" id="fcStrongUp">--%</div></div>
+            <div class="stat-box"><div class="stat-label">Güclü Eniş</div><div class="stat-val" style="color:var(--short);" id="fcStrongDown">--%</div></div>
+            <div class="stat-box"><div class="stat-label">POI / Giriş</div><div class="stat-val mono" id="fcEntry">--</div></div>
+            <div class="stat-box"><div class="stat-label">Stop Loss</div><div class="stat-val mono" style="color:var(--short);" id="fcSl">--</div></div>
+            <div class="stat-box"><div class="stat-label">TP1 / TP2</div><div class="stat-val mono" style="color:var(--tp);" id="fcTp">--</div></div>
+            <div class="stat-box"><div class="stat-label">Risk/Mükafat</div><div class="stat-val" id="fcRr">--</div></div>
+            <div class="stat-box"><div class="stat-label">Şam Aralığı</div><div class="stat-val mono" id="fcBodyRange">--</div></div>
+            <div class="stat-box"><div class="stat-label">Etibarsızlaşma</div><div class="stat-val mono" style="color:var(--gold);" id="fcInv">--</div></div>
+          </div>
+          <div class="stat-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <span class="muted"><b>Lot / Həcm:</b> Balans $ <input type="number" id="riskBalInput" value="1000" style="width:72px;padding:4px 6px;" /> Risk % <input type="number" id="riskPctInput" value="1" step="0.5" style="width:55px;padding:4px 6px;" /></span>
+            <span class="mono" style="color:var(--accent);font-weight:700;" id="posSizeOut">--</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🏛️ THE BIGGER PICTURE — Top-Down Analiz Qülləsi</span><span class="badge b-info" id="fcAccuracyBadge">Dəqiqlik: --</span></div>
+          <div id="biggerPictureBox" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
+          <div class="table-wrap" style="max-height:135px;">
+            <table><thead><tr><th>Vaxt</th><th>Aktiv/TF</th><th>Proqnoz</th><th>Açılış → Bağlanış</th><th>Status</th></tr></thead><tbody id="fcHistoryBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scannerView" class="view">
+      <div class="card">
+        <div class="card-title"><span>Ağıllı Bazar Müqayisəsi</span><span class="muted" id="allPairsCountBadge">0 cütlük</span></div>
+        <div class="grid-6">
+          <div class="stat-box"><div class="stat-label">Ən Güclü LONG</div><div class="stat-val" style="color:var(--long);" id="cmpBestLong">--</div></div>
+          <div class="stat-box"><div class="stat-label">Ən Güclü SHORT</div><div class="stat-val" style="color:var(--short);" id="cmpBestShort">--</div></div>
+          <div class="stat-box"><div class="stat-label">Ən Yaxşı R:R</div><div class="stat-val" style="color:var(--tp);" id="cmpBestRR">--</div></div>
+          <div class="stat-box"><div class="stat-label">Ən Aşağı Risk</div><div class="stat-val" id="cmpLowRisk">--</div></div>
+          <div class="stat-box"><div class="stat-label">Yeni Trend</div><div class="stat-val" style="color:var(--gold);" id="cmpFreshTrend">--</div></div>
+          <div class="stat-box"><div class="stat-label">Likvidlik Sweep</div><div class="stat-val" style="color:var(--orange);" id="cmpSweep">--</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Bütün Bazardan Fürsət Skaneri (400+ Cütlük)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="scanModeSelect"><option value="30">Top 30</option><option value="75" selected>Top 75 Cütlük</option><option value="150">Top 150</option><option value="ALL">BÜTÜN CÜTLÜKLƏR</option></select>
+            <select id="scanFilterSelect"><option value="ALL">Hamısı</option><option value="SIGNALS">Yalnız LONG/SHORT</option><option value="LONG">Yalnız LONG</option><option value="SHORT">Yalnız SHORT</option></select>
+            <button class="btn-primary" id="startDeepScanBtn">Dərin Skan</button>
+            <label class="muted" style="display:flex;align-items:center;gap:4px;"><input type="checkbox" id="autoScanChk" checked /> Avto (60s)</label>
+          </div>
+        </div>
+        <div class="progress-bar" id="scanProgressWrap"><div class="progress-fill" id="scanProgressFill"></div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Cütlük</th><th>Qiymət</th><th>24s %</th><th>Həcm</th><th>Qərar</th><th>Ehtimal (L/S)</th><th>Trend</th><th>POI/Giriş</th><th>SL</th><th>TP1 / TP2</th><th>R:R</th><th>Struktur</th></tr></thead><tbody id="scannerTableBody"><tr><td colspan="12" class="muted">Yüklənir...</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>MT5 / Forex Körpüsü (XAUUSD, GBPJPY)</span><span class="badge b-wait" id="mt5StatusBadge">Qoşulmayıb</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="mt5WsInput" placeholder="MT5 WebSocket (məs: ws://127.0.0.1:8765)" style="flex:1;min-width:220px;" /><button id="mt5ConnectBtn">Körpüyə Qoşul</button></div>
+      </div>
+    </section>
+
+    <section id="indicatorsView" class="view">
+      <div class="card">
+        <div class="card-title"><span>Bütün 9 Timeframe Matrisi (M1 → MN1)</span><button class="btn-primary" id="scanAllTfBtn">9 TF-i Hesabla</button></div>
+        <div class="table-wrap"><table><thead><tr><th>TF</th><th>Qərar</th><th>LONG %</th><th>SHORT %</th><th>ATR</th><th>RSI / SuperTrend</th><th>SL</th><th>TP1</th></tr></thead><tbody id="mtfTableBody"><tr><td colspan="8" class="muted">"9 TF-i Hesabla" düyməsinə basın.</td></tr></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>18 Real Riyazi İndikator & SMC/ICT Modulu</span><span class="badge b-info">Parametrlər Dəyişdirilə Bilər</span></div>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div><label class="muted">RSI</label><input type="number" id="pRsi" value="14" min="2" max="50" style="width:100%;" /></div>
+          <div><label class="muted">EMA Sürətli</label><input type="number" id="pEmaFast" value="9" min="2" max="100" style="width:100%;" /></div>
+          <div><label class="muted">EMA Yavaş</label><input type="number" id="pEmaSlow" value="21" min="5" max="200" style="width:100%;" /></div>
+          <div><label class="muted">ATR</label><input type="number" id="pAtr" value="14" min="2" max="50" style="width:100%;" /></div>
+        </div>
+        <button class="btn-primary" id="recalcIndBtn">Yenidən Hesabla</button>
+        <div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>İndikator / Modul</th><th>Kateqoriya</th><th>Dəyər</th><th>Təsiri</th><th>Tarixi Düzgünlük</th></tr></thead><tbody id="indicatorsTableBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="orderflowView" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Real Order Flow & Volume Profile (<span id="ofSymbolTitle">PAXGUSDT</span>)</span><button id="refreshOfBtn">Yenilə</button></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="stat-box"><div class="stat-label">Real Alış Həcmi</div><div class="stat-val" style="color:var(--long);" id="ofBuyVol">--</div></div>
+            <div class="stat-box"><div class="stat-label">Real Satış Həcmi</div><div class="stat-val" style="color:var(--short);" id="ofSellVol">--</div></div>
+            <div class="stat-box"><div class="stat-label">Delta / CVD</div><div class="stat-val" id="ofDelta">--</div></div>
+            <div class="stat-box"><div class="stat-label">Order Book Imbalance</div><div class="stat-val" id="ofImbalance">--</div></div>
+            <div class="stat-box"><div class="stat-label">Volume Profile POC</div><div class="stat-val mono" id="ofPoc">--</div></div>
+            <div class="stat-box"><div class="stat-label">VAH / VAL (70%)</div><div class="stat-val mono" id="ofVa">--</div></div>
+          </div>
+          <p class="muted">Real taker əməliyyatları (<code>aggTrades</code>) və L2 sifariş kitabçası (<code>depth</code>) əsasında hesablanır.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Liquidity Heatmap & Sifariş Divarları</span></div>
+          <canvas id="heatmapCanvas" style="width:100%;height:260px;background:#020408;border-radius:10px;border:1px solid var(--border);"></canvas>
+          <div id="wallsList" style="margin-top:8px;font-size:.8rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="opsView" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Açıq Əməliyyat & Çarpaz Xəbərdarlıq</span><div style="display:flex;gap:6px;"><button id="soundToggleBtn">🔊 Səs</button><button id="notifPermBtn">🔔 Bildiriş</button></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <input type="text" id="activeTradeSym" placeholder="Məs: XAUUSD / PAXGUSDT" style="flex:1;min-width:120px;" />
+            <select id="activeTradeDir"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
+            <input type="text" id="activeTradeEntry" placeholder="Giriş" style="width:90px;" />
+            <button class="btn-primary" id="saveTradeBtn">Əlavə et</button>
+          </div>
+          <div id="activeTradesBox" style="margin-bottom:10px;"></div>
+          <div class="card-title"><span>Xəbərdarlıq Lenti</span><button id="clearAlertsBtn">Təmizlə</button></div>
+          <div id="alertsFeed" style="max-height:210px;overflow-y:auto;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Sessiyalar (Bakı UTC+4) & Saatlıq Volatillik</span></div>
+          <div id="sessionsBox" style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;"></div>
+          <canvas id="sessionVolCanvas" style="width:100%;height:150px;background:#020408;border-radius:10px;border:1px solid var(--border);"></canvas>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <div class="card-title" style="margin-bottom:4px;"><span>Loqo Ayarı</span></div>
+            <p class="muted" style="margin-bottom:6px;">Daxili loqonu dəyişmək üçün şəkil seçin (əsas ekran üçün GitHub-da <code>icon.png</code> faylı avtomatik oxunur):</p>
+            <input type="file" id="logoUploadInput" accept="image/*" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Sızmasız Backtest & Balans Əyrisi (300 Şam)</span><button class="btn-gold" id="runBacktestBtn">Backtest Başlat</button></div>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div class="stat-box"><div class="stat-label">Əməliyyatlar</div><div class="stat-val" id="btTrades">--</div></div>
+          <div class="stat-box"><div class="stat-label">Win Rate</div><div class="stat-val" id="btWinRate">--</div></div>
+          <div class="stat-box"><div class="stat-label">Profit Factor</div><div class="stat-val" id="btPf">--</div></div>
+          <div class="stat-box"><div class="stat-label">Max Drawdown</div><div class="stat-val" style="color:var(--short);" id="btDd">--</div></div>
+        </div>
+        <canvas id="equityCanvas" style="width:100%;height:140px;background:#020408;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;"></canvas>
+        <div id="btSummary" class="muted">Backtest başlatmaq üçün düyməyə basın.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-view="chartView"><span>📈</span><span>Qrafik</span></button>
+    <button data-view="scannerView"><span>🌐</span><span>Skaner</span></button>
+    <button data-view="indicatorsView"><span>📐</span><span>İndikator</span></button>
+    <button data-view="orderflowView"><span>🔥</span><span>OrderFlow</span></button>
+    <button data-view="opsView"><span>⚙️</span><span>Əməliyyat</span></button>
+  </nav>
+
+  <script>
+    const store={get:(k,d)=>{try{return localStorage.getItem(k)??d;}catch{return d;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch{}}};
+
+    // 1. Daxili Taclı Qaranlıq Kral + Duman Loqosu + GitHub icon.png
+    (function setupLogo(){
+      function drawCrownKing(sz){
+        const c=document.createElement("canvas");c.width=sz;c.height=sz;const x=c.getContext("2d");
+        x.fillStyle="#040508";x.fillRect(0,0,sz,sz);
+        [[.22,.72,.35,.18],[.78,.68,.38,.2],[.5,.52,.45,.15],[.18,.42,.26,.12],[.84,.36,.28,.12]].forEach(([px,py,r,a])=>{
+          const g=x.createRadialGradient(sz*px,sz*py,2,sz*px,sz*py,sz*r);g.addColorStop(0,`rgba(226,232,240,${a})`);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,sz,sz);
+        });
+        const jg=x.createLinearGradient(0,sz*.58,0,sz);jg.addColorStop(0,"#1f2430");jg.addColorStop(1,"#05060a");x.fillStyle=jg;
+        x.beginPath();x.moveTo(0,sz);x.lineTo(sz*.12,sz*.72);x.quadraticCurveTo(sz*.34,sz*.62,sz*.5,sz*.68);x.quadraticCurveTo(sz*.66,sz*.62,sz*.88,sz*.72);x.lineTo(sz,sz);x.closePath();x.fill();
+        x.strokeStyle="rgba(226,232,240,.35)";x.lineWidth=sz*.006;x.stroke();
+        const fg=x.createLinearGradient(sz*.38,sz*.35,sz*.62,sz*.7);fg.addColorStop(0,"#d4d4d8");fg.addColorStop(.55,"#71717a");fg.addColorStop(1,"#18181b");x.fillStyle=fg;
+        x.beginPath();x.moveTo(sz*.41,sz*.69);x.lineTo(sz*.43,sz*.54);x.lineTo(sz*.35,sz*.47);x.quadraticCurveTo(sz*.33,sz*.35,sz*.5,sz*.32);x.quadraticCurveTo(sz*.66,sz*.35,sz*.64,sz*.47);x.lineTo(sz*.56,sz*.55);x.lineTo(sz*.59,sz*.69);x.closePath();x.fill();
+        x.fillStyle="#090a0f";x.beginPath();x.arc(sz*.5,sz*.36,sz*.19,Math.PI*.9,Math.PI*2.1);for(let i=0;i<=8;i++)x.lineTo(sz*(.31+i*.048),sz*(i%2===0?.39:.34));x.closePath();x.fill();
+        const cg=x.createLinearGradient(sz*.28,sz*.14,sz*.72,sz*.34);cg.addColorStop(0,"#f8fafc");cg.addColorStop(.5,"#94a3b8");cg.addColorStop(1,"#e2e8f0");
+        x.fillStyle=cg;x.strokeStyle="#0f172a";x.lineWidth=sz*.008;
+        x.beginPath();x.moveTo(sz*.31,sz*.30);x.lineTo(sz*.26,sz*.16);x.lineTo(sz*.38,sz*.23);x.lineTo(sz*.43,sz*.12);x.lineTo(sz*.50,sz*.21);x.lineTo(sz*.50,sz*.09);x.lineTo(sz*.50,sz*.21);x.lineTo(sz*.57,sz*.12);x.lineTo(sz*.62,sz*.23);x.lineTo(sz*.74,sz*.16);x.lineTo(sz*.69,sz*.30);x.closePath();x.fill();x.stroke();
+        x.fillStyle="#fff";[[.26,.16],[.43,.12],[.50,.09],[.57,.12],[.74,.16]].forEach(([px,py])=>{x.beginPath();x.arc(sz*px,sz*py,sz*.012,0,Math.PI*2);x.fill();});
+        return c.toDataURL("image/png");
+      }
+      const builtIn=drawCrownKing(512),saved=store.get("wolf_custom_logo",null),av=document.getElementById("headerAvatar");
+      function apply(url){
+        document.getElementById("favIcon").href=url;document.getElementById("appleIcon").href=url;av.src=saved||url;
+        if(location.protocol==="https:"||location.hostname==="localhost"){
+          const base=location.href.split("#")[0].split("?")[0];
+          document.getElementById("appManifest").href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify({name:"WOLF CROWN INTELLIGENCE",short_name:"WOLF CROWN",start_url:base,scope:base.substring(0,base.lastIndexOf("/")+1),display:"standalone",background_color:"#04060c",theme_color:"#04060c",icons:[{src:url,sizes:"512x512",type:"image/png",purpose:"any maskable"}]}));
+        }
+      }
+      apply(builtIn);
+      const p=new Image();p.onload=()=>apply(new URL("icon.png",location.href).href);p.src="./icon.png?v="+Date.now();
+    })();
+
+    document.getElementById("logoUploadInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{store.set("wolf_custom_logo",r.result);document.getElementById("headerAvatar").src=r.result;};r.readAsDataURL(f);});
+    let deferredInstall=null;const installBtn=document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;installBtn.style.display="inline-block";});
+    installBtn.addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installBtn.style.display="none";});
+
+    // 2. Vəziyyət
+    const TIMEFRAMES=[{id:"1m",label:"M1",htf:"15m"},{id:"5m",label:"M5",htf:"15m"},{id:"15m",label:"M15",htf:"1h"},{id:"30m",label:"M30",htf:"4h"},{id:"1h",label:"H1",htf:"4h"},{id:"4h",label:"H4",htf:"1d"},{id:"1d",label:"D1",htf:"1w"},{id:"1w",label:"W1",htf:"1M"},{id:"1M",label:"MN1",htf:"1M"}];
+    const state={
+      symbol:"PAXGUSDT",tf:"5m",candles:[],htfDir:0,htfLabel:"--",htfZones:[],d1High:null,d1Low:null,
+      allPairs:[],scanResults:[],lastEval:null,lastInd:null,hoverIdx:null,hoverY:null,soundOn:true,ws:null,scanning:false,
+      watchedSignal:null,dismissedCandle:0,
+      alerts:JSON.parse(store.get("wolf_alerts","[]")),forecasts:JSON.parse(store.get("wolf_forecasts","[]")),activeTrades:JSON.parse(store.get("wolf_trades","[]")),
+      params:{rsi:14,emaFast:9,emaSlow:21,atr:14}
+    };
+    function switchView(id){
+      document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn,.bottom-nav button").forEach(b=>b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(`[data-view="${id}"]`).forEach(b=>b.classList.add("active"));
+      if(id==="chartView"&&state.candles.length&&state.lastEval)requestAnimationFrame(drawMainChart);
+    }
+    document.querySelectorAll(".tab-btn,.bottom-nav button").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+    function fmt(n){if(n==null||!Number.isFinite(n))return"--";const a=Math.abs(n);if(a>=100)return n.toFixed(2);if(a>=1)return n.toFixed(4);if(a>=0.01)return n.toFixed(5);return n.toFixed(7);}
+    function setConn(ok,t){document.getElementById("connDot").className="dot "+(ok===true?"live":ok===false?"err":"");document.getElementById("connText").textContent=t;}
+    function playBeep(freq=680,dur=0.12){if(!state.soundOn)return;try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=freq;g.gain.setValueAtTime(.07,ac.currentTime);o.start();o.stop(ac.currentTime+dur);}catch{}}
+
+    // 3. Binance API + WS
+    const ENDPOINTS=["https://data-api.binance.vision","https://api.binance.com"];
+    async function fetchBinance(path){let err;for(const b of ENDPOINTS){try{const r=await fetch(b+path);if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}catch(e){err=e;}}throw err;}
+    async function fetchKlines(sym,iv,lim=250){
+      const raw=await fetchBinance(`/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=${iv}&limit=${lim}`);
+      return raw.map(k=>({openTime:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5],closeTime:k[6],quoteVol:+k[7],takerBuyBase:+k[9]}));
+    }
+    function connectLiveWS(sym,tf){
+      if(state.ws){try{state.ws.close();}catch{}state.ws=null;}
+      try{
+        const ws=new WebSocket(`wss://data-stream.binance.vision/ws/${sym.toLowerCase()}@kline_${tf}`);state.ws=ws;
+        ws.onopen=()=>setConn(true,`Canlı WS • ${sym}`);
+        ws.onmessage=ev=>{
+          if(!state.candles.length)return;const d=JSON.parse(ev.data);if(!d.k)return;const k=d.k,last=state.candles[state.candles.length-1];
+          const bar={openTime:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v,closeTime:k.T,quoteVol:+k.q,takerBuyBase:+k.V};
+          if(k.t===last.openTime)state.candles[state.candles.length-1]=bar;
+          else if(k.t>last.openTime){state.candles.push(bar);if(state.candles.length>260)state.candles.shift();recomputeActiveUI();}
+          checkLiveReversalGuard(bar);requestAnimationFrame(drawMainChart);
+        };
+      }catch{}
+    }
+
+    // 4. 18 İndikator + ICT/SMC (BOS, MSS, LiQ, HTF OB, FVG, POI)
+    function calcSMA(arr,p){const o=new Array(arr.length).fill(null);let s=0;for(let i=0;i<arr.length;i++){s+=arr[i];if(i>=p)s-=arr[i-p];if(i>=p-1)o[i]=s/p;}return o;}
+    function calcEMA(arr,p){const o=new Array(arr.length).fill(null);if(arr.length<p)return o;const k=2/(p+1);let s=0;for(let i=0;i<p;i++)s+=arr[i];o[p-1]=s/p;for(let i=p;i<arr.length;i++)o[i]=arr[i]*k+o[i-1]*(1-k);return o;}
+    function calcRSI(cl,p=14){const o=new Array(cl.length).fill(null);if(cl.length<=p)return o;let g=0,l=0;for(let i=1;i<=p;i++){const d=cl[i]-cl[i-1];if(d>=0)g+=d;else l-=d;}let ag=g/p,al=l/p;o[p]=al===0?100:100-100/(1+ag/al);for(let i=p+1;i<cl.length;i++){const d=cl[i]-cl[i-1];ag=(ag*(p-1)+(d>0?d:0))/p;al=(al*(p-1)+(d<0?-d:0))/p;o[i]=al===0?100:100-100/(1+ag/al);}return o;}
+    function calcMACD(cl,f=12,s=26,sg=9){const ef=calcEMA(cl,f),es=calcEMA(cl,s),m=cl.map((_,i)=>(ef[i]!=null&&es[i]!=null)?ef[i]-es[i]:null),sr=calcEMA(m.map(v=>v??0),sg),sig=m.map((v,i)=>(i>=s+sg-2&&v!=null)?sr[i]:null),hist=m.map((v,i)=>(v!=null&&sig[i]!=null)?v-sig[i]:null);return{macd:m,signal:sig,hist};}
+    function calcBB(cl,p=20,m=2){const mid=calcSMA(cl,p),up=new Array(cl.length).fill(null),dn=new Array(cl.length).fill(null);for(let i=p-1;i<cl.length;i++){let sq=0;for(let j=i-p+1;j<=i;j++)sq+=(cl[j]-mid[i])**2;const sd=Math.sqrt(sq/p);up[i]=mid[i]+m*sd;dn[i]=mid[i]-m*sd;}return{upper:up,mid,lower:dn};}
+    function calcATR(cs,p=14){const tr=cs.map((c,i)=>i===0?c.high-c.low:Math.max(c.high-c.low,Math.abs(c.high-cs[i-1].close),Math.abs(c.low-cs[i-1].close))),o=new Array(cs.length).fill(null);if(cs.length<p)return o;let s=0;for(let i=0;i<p;i++)s+=tr[i];o[p-1]=s/p;for(let i=p;i<cs.length;i++)o[i]=(o[i-1]*(p-1)+tr[i])/p;return o;}
+    function calcStoch(cs,kp=14,dp=3){const k=new Array(cs.length).fill(null);for(let i=kp-1;i<cs.length;i++){let hi=-Infinity,lo=Infinity;for(let j=i-kp+1;j<=i;j++){if(cs[j].high>hi)hi=cs[j].high;if(cs[j].low<lo)lo=cs[j].low;}k[i]=hi===lo?50:((cs[i].close-lo)/(hi-lo))*100;}const d=calcSMA(k.map(v=>v??50),dp).map((v,i)=>i>=kp+dp-2?v:null);return{k,d};}
+    function calcCCI(cs,p=20){const tp=cs.map(c=>(c.high+c.low+c.close)/3),sma=calcSMA(tp,p);return tp.map((v,i)=>{if(i<p-1)return null;let md=0;for(let j=i-p+1;j<=i;j++)md+=Math.abs(tp[j]-sma[i]);md/=p;return md===0?0:(v-sma[i])/(0.015*md);});}
+    function calcWillR(cs,p=14){return cs.map((c,i)=>{if(i<p-1)return null;let hi=-Infinity,lo=Infinity;for(let j=i-p+1;j<=i;j++){if(cs[j].high>hi)hi=cs[j].high;if(cs[j].low<lo)lo=cs[j].low;}return hi===lo?-50:((hi-c.close)/(hi-lo))*-100;});}
+    function calcADX(cs,p=14){const n=cs.length,adx=new Array(n).fill(null),pdi=new Array(n).fill(null),mdi=new Array(n).fill(null);if(n<p*2)return{adx,pdi,mdi};let trS=0,pdmS=0,mdmS=0;const dx=[];for(let i=1;i<n;i++){const up=cs[i].high-cs[i-1].high,dn=cs[i-1].low-cs[i].low,pdm=(up>dn&&up>0)?up:0,mdm=(dn>up&&dn>0)?dn:0,tr=Math.max(cs[i].high-cs[i].low,Math.abs(cs[i].high-cs[i-1].close),Math.abs(cs[i].low-cs[i-1].close));if(i<=p){trS+=tr;pdmS+=pdm;mdmS+=mdm;if(i===p){pdi[i]=trS?(pdmS/trS)*100:0;mdi[i]=trS?(mdmS/trS)*100:0;const s=pdi[i]+mdi[i];dx[i]=s?(Math.abs(pdi[i]-mdi[i])/s)*100:0;}}else{trS=trS-trS/p+tr;pdmS=pdmS-pdmS/p+pdm;mdmS=mdmS-mdmS/p+mdm;pdi[i]=trS?(pdmS/trS)*100:0;mdi[i]=trS?(mdmS/trS)*100:0;const s=pdi[i]+mdi[i];dx[i]=s?(Math.abs(pdi[i]-mdi[i])/s)*100:0;if(i===p*2-1){let sd=0;for(let j=p;j<=i;j++)sd+=dx[j]||0;adx[i]=sd/p;}else if(i>p*2-1){adx[i]=(adx[i-1]*(p-1)+(dx[i]||0))/p;}}}return{adx,pdi,mdi};}
+    function calcMFI(cs,p=14){const o=new Array(cs.length).fill(null),tp=cs.map(c=>(c.high+c.low+c.close)/3);for(let i=p;i<cs.length;i++){let pos=0,neg=0;for(let j=i-p+1;j<=i;j++){const mf=tp[j]*cs[j].volume;if(tp[j]>tp[j-1])pos+=mf;else if(tp[j]<tp[j-1])neg+=mf;}o[i]=neg===0?100:100-100/(1+pos/neg);}return o;}
+    function calcOBV(cs){const o=[0];for(let i=1;i<cs.length;i++)o.push(cs[i].close>cs[i-1].close?o[i-1]+cs[i].volume:cs[i].close<cs[i-1].close?o[i-1]-cs[i].volume:o[i-1]);return o;}
+    function calcVWAP(cs,w=48){return cs.map((_,i)=>{const st=Math.max(0,i-w+1);let pv=0,v=0;for(let j=st;j<=i;j++){pv+=((cs[j].high+cs[j].low+cs[j].close)/3)*cs[j].volume;v+=cs[j].volume;}return v?pv/v:cs[i].close;});}
+    function calcSuperTrend(cs,p=10,m=3){const atr=calcATR(cs,p),tr=new Array(cs.length).fill(1),ln=new Array(cs.length).fill(null);let fu=0,fd=0;for(let i=p;i<cs.length;i++){const hl2=(cs[i].high+cs[i].low)/2,up=hl2+m*atr[i],dn=hl2-m*atr[i];if(i===p){fu=up;fd=dn;tr[i]=cs[i].close>=hl2?1:-1;}else{fu=(up<fu||cs[i-1].close>fu)?up:fu;fd=(dn>fd||cs[i-1].close<fd)?dn:fd;tr[i]=tr[i-1]===1?(cs[i].close<fd?-1:1):(cs[i].close>fu?1:-1);}ln[i]=tr[i]===1?fd:fu;}return{trend:tr,line:ln};}
+    function calcVolumeProfile(cs,bins=24){let minP=Infinity,maxP=-Infinity;for(const c of cs){if(c.low<minP)minP=c.low;if(c.high>maxP)maxP=c.high;}const step=(maxP-minP)/bins||1e-8,vols=new Array(bins).fill(0);for(const c of cs){const b1=Math.max(0,Math.min(bins-1,Math.floor((c.low-minP)/step))),b2=Math.max(0,Math.min(bins-1,Math.floor((c.high-minP)/step))),cnt=b2-b1+1;for(let b=b1;b<=b2;b++)vols[b]+=c.volume/cnt;}let pocI=0,tot=0;vols.forEach((v,i)=>{tot+=v;if(v>vols[pocI])pocI=i;});let va=vols[pocI],lo=pocI,hi=pocI;while(va<tot*.7&&(lo>0||hi<bins-1)){const al=lo>0?vols[lo-1]:-1,ah=hi<bins-1?vols[hi+1]:-1;if(ah>=al){hi++;va+=Math.max(0,ah);}else{lo--;va+=Math.max(0,al);}}return{poc:minP+(pocI+.5)*step,val:minP+lo*step,vah:minP+(hi+1)*step};}
+
+    function analyzeSMCAt(cs,idx){
+      const L=3,pivots=[],sh=[],sl=[];
+      for(let p=L;p<=idx-L;p++){let hi=true,lo=true;for(let k=p-L;k<=p+L;k++){if(cs[k].high>cs[p].high)hi=false;if(cs[k].low<cs[p].low)lo=false;}if(hi){const pt={idx:p,price:cs[p].high};sh.push(pt);pivots.push(pt);}if(lo){const pt={idx:p,price:cs[p].low};sl.push(pt);pivots.push(pt);}}
+      pivots.sort((a,b)=>a.idx-b.idx);
+      const lastHi=sh[sh.length-1]||null,lastLo=sl[sl.length-1]||null,prevHi=sh[sh.length-2]||null,prevLo=sl[sl.length-2]||null,c=cs[idx];
+      let structure="Neytral",sweep="Yoxdur",bosLine=null,mssLine=null;
+      if(lastHi&&c.close>lastHi.price){structure="Bullish BOS";bosLine={idx:lastHi.idx,price:lastHi.price,lbl:"BOS"};}
+      else if(lastLo&&c.close<lastLo.price){structure="Bearish BOS";bosLine={idx:lastLo.idx,price:lastLo.price,lbl:"BOS"};}
+      if(lastHi&&prevHi&&lastHi.price<prevHi.price&&c.close>lastHi.price){structure="Bullish MSS";mssLine={idx:lastHi.idx,price:lastHi.price,lbl:"MSS"};}
+      else if(lastLo&&prevLo&&lastLo.price>prevLo.price&&c.close<lastLo.price){structure="Bearish MSS";mssLine={idx:lastLo.idx,price:lastLo.price,lbl:"MSS"};}
+      if(lastHi&&c.high>lastHi.price&&c.close<lastHi.price)sweep="Bearish Liquidity Sweep";else if(lastLo&&c.low<lastLo.price&&c.close>lastLo.price)sweep="Bullish Liquidity Sweep";
+      const zones=[],liqLines=[];if(lastHi)liqLines.push({idx:lastHi.idx,price:lastHi.price});if(lastLo)liqLines.push({idx:lastLo.idx,price:lastLo.price});
+      let fvg="Yoxdur",obType="Yoxdur";
+      for(let j=Math.max(2,idx-45);j<=idx;j++){if(cs[j-2].high<cs[j].low){fvg="Bullish FVG";zones.push({idx:j-1,lo:cs[j-2].high,hi:cs[j].low,lbl:"FvG"});}else if(cs[j-2].low>cs[j].high){fvg="Bearish FVG";zones.push({idx:j-1,lo:cs[j].high,hi:cs[j-2].low,lbl:"FvG"});}}
+      for(let j=Math.max(2,idx-45);j<=idx-1;j++){const b1=Math.abs(cs[j+1].close-cs[j+1].open),b0=Math.abs(cs[j].close-cs[j].open);if(cs[j].close<cs[j].open&&cs[j+1].close>cs[j+1].open&&b1>b0*1.55){obType="Bullish OB";zones.push({idx:j,lo:cs[j].low,hi:cs[j].high,lbl:"OB/POI"});}else if(cs[j].close>cs[j].open&&cs[j+1].close<cs[j+1].open&&b1>b0*1.55){obType="Bearish OB";zones.push({idx:j,lo:cs[j].low,hi:cs[j].high,lbl:"OB/POI"});}}
+      return{lastHi,lastLo,pivots,zones:zones.slice(-6),liqLines,bosLine,mssLine,structure,sweep,fvg,obType};
+    }
+
+    function prepareIndicators(cs,p=state.params){
+      const cl=cs.map(c=>c.close);
+      return{emaFast:calcEMA(cl,p.emaFast),emaSlow:calcEMA(cl,p.emaSlow),ema20:calcEMA(cl,20),ema50:calcEMA(cl,50),ema200:calcEMA(cl,200),rsi:calcRSI(cl,p.rsi),macd:calcMACD(cl),bb:calcBB(cl,20,2),atr:calcATR(cs,p.atr),stoch:calcStoch(cs,14,3),cci:calcCCI(cs,20),willr:calcWillR(cs,14),adx:calcADX(cs,14),mfi:calcMFI(cs,14),obv:calcOBV(cs),vwap:calcVWAP(cs,48),st:calcSuperTrend(cs,10,3)};
+    }
+
+    function evaluateAt(cs,ind,idx,htfBias=0){
+      const c=cs[idx],atr=ind.atr[idx]||(c.high-c.low)||c.close*.005;let score=0;const factors=[];
+      if(ind.emaFast[idx]&&ind.emaSlow[idx]){const d=ind.emaFast[idx]>ind.emaSlow[idx]?1:-1;score+=d*10;factors.push({name:`EMA (${state.params.emaFast}/${state.params.emaSlow})`,cat:"Trend",val:`${fmt(ind.emaFast[idx])}/${fmt(ind.emaSlow[idx])}`,dir:d});}
+      if(ind.ema50[idx]&&ind.ema200[idx]){const d=(c.close>ind.ema50[idx]&&ind.ema50[idx]>ind.ema200[idx])?1:(c.close<ind.ema50[idx]&&ind.ema50[idx]<ind.ema200[idx])?-1:0;score+=d*10;factors.push({name:"EMA 50/200",cat:"Makro",val:`${fmt(ind.ema50[idx])}/${fmt(ind.ema200[idx])}`,dir:d});}
+      const stD=ind.st.trend[idx];score+=stD*12;factors.push({name:"SuperTrend (10,3)",cat:"Trend",val:stD===1?"Yüksəliş":"Eniş",dir:stD});
+      const rsi=ind.rsi[idx];if(rsi!=null){let d=0;if(rsi<32)d=1;else if(rsi>68)d=-1;else if(rsi>54)d=.5;else if(rsi<46)d=-.5;score+=d*9;factors.push({name:`RSI (${state.params.rsi})`,cat:"Momentum",val:rsi.toFixed(1),dir:d});}
+      const h0=ind.macd.hist[idx],h1=ind.macd.hist[idx-1];if(h0!=null&&h1!=null){const d=(h0>0&&h0>h1)?1:(h0<0&&h0<h1)?-1:(h0>0?.5:-.5);score+=d*9;factors.push({name:"MACD (12,26,9)",cat:"Momentum",val:fmt(h0),dir:d});}
+      if(ind.bb.upper[idx]){const d=c.close<=ind.bb.lower[idx]?1:c.close>=ind.bb.upper[idx]?-1:0;score+=d*7;factors.push({name:"Bollinger (20,2)",cat:"Volatillik",val:fmt(ind.bb.mid[idx]),dir:d});}
+      if(ind.stoch.k[idx]!=null&&ind.stoch.d[idx]!=null){const k=ind.stoch.k[idx],dv=ind.stoch.d[idx],d=(k<25&&k>dv)?1:(k>75&&k<dv)?-1:0;score+=d*7;factors.push({name:"Stochastic",cat:"Momentum",val:`%K:${k.toFixed(1)}`,dir:d});}
+      if(ind.cci[idx]!=null){const v=ind.cci[idx],d=v<-100?1:v>100?-1:0;score+=d*6;factors.push({name:"CCI (20)",cat:"Momentum",val:v.toFixed(1),dir:d});}
+      if(ind.willr[idx]!=null){const v=ind.willr[idx],d=v<-80?1:v>-20?-1:0;score+=d*5;factors.push({name:"Williams %R",cat:"Momentum",val:v.toFixed(1),dir:d});}
+      const adxV=ind.adx.adx[idx];if(adxV!=null){const d=adxV>22?(ind.adx.pdi[idx]>ind.adx.mdi[idx]?1:-1):0;score+=d*8;factors.push({name:"ADX / DI",cat:"Trend Gücü",val:adxV.toFixed(1),dir:d});}
+      if(ind.mfi[idx]!=null){const v=ind.mfi[idx],d=v<25?1:v>75?-1:0;score+=d*6;factors.push({name:"MFI (14)",cat:"Həcm",val:v.toFixed(1),dir:d});}
+      if(idx>=5){const od=ind.obv[idx]-ind.obv[idx-5],d=od>0?.5:od<0?-.5:0;score+=d*6;factors.push({name:"OBV Axını",cat:"Həcm",val:od>0?"Yığılma (+)":"Paylanma (-)",dir:d});}
+      const vw=ind.vwap[idx],vd=c.close>vw?.5:-.5;score+=vd*6;factors.push({name:"VWAP (48)",cat:"Dəyər",val:fmt(vw),dir:vd});
+      const tr=c.volume>0?c.takerBuyBase/c.volume:.5,td=tr>.56?1:tr<.44?-1:0;score+=td*10;factors.push({name:"Taker Buy/Sell",cat:"Order Flow",val:`${(tr*100).toFixed(1)}% Alış`,dir:td});
+      const smc=analyzeSMCAt(cs,idx);
+      const bd=smc.structure.includes("Bullish")?1:smc.structure.includes("Bearish")?-1:0;score+=bd*9;factors.push({name:"BOS / MSS",cat:"SMC",val:smc.structure,dir:bd});
+      const sd=smc.sweep.includes("Bullish")?1:smc.sweep.includes("Bearish")?-1:0;score+=sd*9;factors.push({name:"Liquidity Sweep",cat:"Likvidlik",val:smc.sweep,dir:sd});
+      const fd=smc.fvg.includes("Bullish")?.5:smc.fvg.includes("Bearish")?-.5:0;score+=fd*6;factors.push({name:"FVG",cat:"ICT",val:smc.fvg,dir:fd});
+      const od=smc.obType.includes("Bullish")?.5:smc.obType.includes("Bearish")?-.5:0;score+=od*6;factors.push({name:"Order Block",cat:"SMC",val:smc.obType,dir:od});
+
+      const adj=score+(htfBias*12),clp=Math.max(-90,Math.min(90,adj)),neut=Math.max(16,42-Math.abs(clp)*.28),pool=100-neut,lr=.5+clp/180;
+      const longProb=Math.round(pool*lr),shortProb=Math.round(pool*(1-lr)),uncertProb=100-longProb-shortProb;
+      const price=c.close,biasDir=clp<0?"SHORT":"LONG";
+      let entry=price,sl,tp1,tp2;
+      if(biasDir==="SHORT"){
+        entry=smc.lastHi?Math.min(price+atr*.4,smc.lastHi.price):price+atr*.2;
+        sl=smc.lastHi?Math.max(smc.lastHi.price+atr*.35,entry+atr*1.3):entry+atr*1.4;
+        const r=Math.max(atr*.6,sl-entry);tp1=entry-r*1.6;tp2=entry-r*2.8;
+      }else{
+        entry=smc.lastLo?Math.max(price-atr*.4,smc.lastLo.price):price-atr*.2;
+        sl=smc.lastLo?Math.min(smc.lastLo.price-atr*.35,entry-atr*1.3):entry-atr*1.4;
+        const r=Math.max(atr*.6,entry-sl);tp1=entry+r*1.6;tp2=entry+r*2.8;
+      }
+      const rr=Math.abs(tp2-entry)/(Math.abs(entry-sl)||atr);
+      let signal="GÖZLƏ",grade="C (Zəif)";const adxOk=adxV==null||adxV>=17;
+      if(clp>=24&&longProb>=46&&rr>=1.5&&htfBias>=0&&adxOk){signal="LONG";grade=clp>=45&&htfBias>0?"A+ (Güclü)":"B (Orta)";}
+      else if(clp<=-24&&shortProb>=46&&rr>=1.5&&htfBias<=0&&adxOk){signal="SHORT";grade=clp<=-45&&htfBias<0?"A+ (Güclü)":"B (Orta)";}
+      let trendState="Konsolidasiya";if(adxV>20)trendState=(rsi!=null&&(rsi>72||rsi<28))?"Gecikib (Aşırı)":"Yeni / Aktiv Trend";
+      return{price,entry,atr,atrPct:(atr/price)*100,score:clp,signal,grade,biasDir,longProb,shortProb,uncertProb,strongUpProb:Math.max(5,Math.min(48,Math.round(longProb*.45))),strongDownProb:Math.max(5,Math.min(48,Math.round(shortProb*.45))),trendState,sl,tp1,tp2,rr,invalidation:sl,smc,factors,rsi,vwap:vw};
+    }
+
+    // 5. CANLI "YANILDIM / ƏMƏLİYYATI BAĞLA" MÜHAFİZƏÇİSİ
+    function checkLiveReversalGuard(liveBar){
+      const bn=document.getElementById("liveGuardBanner"),ti=document.getElementById("liveGuardTitle"),sb=document.getElementById("liveGuardSub"),cb=document.getElementById("closeGuardBtn");
+      const sig=state.watchedSignal,ev=state.lastEval;
+      if(!sig||sig.symbol!==state.symbol||!ev){
+        bn.className="guard-banner";cb.style.display="none";
+        ti.textContent="🛡️ CANLI SİQNAL MÜHAFİZƏÇİSİ: Hazırdır";
+        sb.textContent="LONG/SHORT aktiv olduqda istiqamət dəyişərsə dərhal 'Yanıldım — Əməliyyatı Bağla' xəbərdarlığı verilir.";
+        return;
+      }
+      cb.style.display="inline-block";
+      const tb=liveBar.volume>0?(liveBar.takerBuyBase/liveBar.volume):.5;
+      let inv=false,weak=false,rsn="";
+      if(sig.dir==="LONG"){
+        if(liveBar.close<=sig.sl){inv=true;rsn="Stop Loss / Etibarsızlaşma qırıldı!";}
+        else if(liveBar.close<sig.entry-ev.atr*.45&&tb<.38){inv=true;rsn="Kəskin Taker Satışı + Şam SHORT-a çevrildi!";}
+        else if(liveBar.close<ev.vwap&&tb<.43){weak=true;rsn="Qiymət VWAP altına düşdü, alıcı təzyiqi zəiflədi.";}
+      }else{
+        if(liveBar.close>=sig.sl){inv=true;rsn="Stop Loss / Etibarsızlaşma qırıldı!";}
+        else if(liveBar.close>sig.entry+ev.atr*.45&&tb>.62){inv=true;rsn="Kəskin Taker Alışı + Şam LONG-a çevrildi!";}
+        else if(liveBar.close>ev.vwap&&tb>.57){weak=true;rsn="Qiymət VWAP üstünə çıxdı, satıcı təzyiqi zəiflədi.";}
+      }
+      const opp=sig.dir==="LONG"?"SHORT":"LONG";
+      if(inv){
+        bn.className="guard-banner danger";
+        ti.textContent=`🚨 YANILDIM — ƏMƏLİYYATI BAĞLA! (${sig.dir} Ləğv → ${opp} Başlayır)`;
+        sb.textContent=`${rsn} | Canlı: ${fmt(liveBar.close)} | Alış: ${(tb*100).toFixed(0)}%`;
+        if(!sig.reversedAlerted){sig.reversedAlerted=true;playBeep(310,.28);addAlert("short",`YANILDIM: ${sig.symbol} ${sig.dir} BAĞLA!`,`İstiqamət ${opp} yönünə döndü (${rsn})`);}
+      }else if(weak){
+        bn.className="guard-banner warn";
+        ti.textContent=`⚠️ ${sig.dir} ZƏİFLƏYİR — SL-i Girişə Çək / Ehtiyatlı Ol`;
+        sb.textContent=`${rsn} | Canlı: ${fmt(liveBar.close)} | Alış: ${(tb*100).toFixed(0)}%`;
+      }else{
+        bn.className="guard-banner safe";
+        const pnl=sig.dir==="LONG"?((liveBar.close-sig.entry)/sig.entry)*100:((sig.entry-liveBar.close)/sig.entry)*100;
+        ti.textContent=`✅ ${sig.dir} QÜVVƏDƏDİR (${sig.symbol}) • ${pnl>=0?"+":""}${pnl.toFixed(2)}%`;
+        sb.textContent=`Giriş: ${fmt(sig.entry)} | SL: ${fmt(sig.sl)} | TP1: ${fmt(sig.tp1)} | Canlı Alış: ${(tb*100).toFixed(0)}%`;
+      }
+    }
+    document.getElementById("trackSignalBtn").addEventListener("click",()=>{
+      if(!state.lastEval)return;const ev=state.lastEval;
+      state.watchedSignal={symbol:state.symbol,tf:state.tf,dir:ev.biasDir,entry:ev.entry,sl:ev.sl,tp1:ev.tp1,reversedAlerted:false};
+      if(state.candles.length)checkLiveReversalGuard(state.candles[state.candles.length-1]);
+    });
+    document.getElementById("closeGuardBtn").addEventListener("click",()=>{
+      if(state.candles.length)state.dismissedCandle=state.candles[state.candles.length-1].openTime;
+      state.watchedSignal=null;if(state.candles.length)checkLiveReversalGuard(state.candles[state.candles.length-1]);
+    });
+
+    // 6. QRAFİK (ICT/SMC + TP/SL Qutuları + Narıncı Marşrut + Ghost Şamlar)
+    function drawMainChart(){
+      const cv=document.getElementById("mainChartCanvas"),cs=state.candles,ev=state.lastEval,ind=state.lastInd;
+      if(!cs.length||!ev)return;
+      const dpr=window.devicePixelRatio||1,w=cv.clientWidth||700,h=cv.clientHeight||460;
+      cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+      ctx.fillStyle="#020408";ctx.fillRect(0,0,w,h);
+      const visN=parseInt(document.getElementById("candleZoomSel").value,10),startIdx=Math.max(0,cs.length-visN),slice=cs.slice(startIdx),futureSlots=22;
+      const axisW=78,plotW=w-axisW,slotW=plotW/(slice.length+futureSlots),liveIdx=slice.length-1,liveC=slice[liveIdx];
+      const sz=document.getElementById("tgZones").checked,st=document.getElementById("tgTpSl").checked,sr=document.getElementById("tgRoute").checked,sg=document.getElementById("tgGhost").checked,sc=document.getElementById("tgCone").checked,se=document.getElementById("tgEma").checked;
+
+      let minP=Infinity,maxP=-Infinity,maxV=0;slice.forEach(c=>{if(c.low<minP)minP=c.low;if(c.high>maxP)maxP=c.high;if(c.volume>maxV)maxV=c.volume;});
+      if(st){minP=Math.min(minP,ev.sl,ev.tp1,ev.tp2);maxP=Math.max(maxP,ev.sl,ev.tp1,ev.tp2);}
+      const pad=(maxP-minP)*.08||1;minP-=pad;maxP+=pad;const rng=maxP-minP||1,yOf=p=>16+((maxP-p)/rng)*(h-44),xOf=i=>8+i*slotW;
+
+      ctx.strokeStyle="rgba(30,41,59,.42)";ctx.lineWidth=1;
+      for(let g=0;g<=6;g++){const y=16+(g/6)*(h-44),p=maxP-(g/6)*rng;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(plotW,y);ctx.stroke();ctx.fillStyle="#94a3b8";ctx.font="11px monospace";ctx.fillText(fmt(p),plotW+6,y+4);}
+      ctx.strokeStyle="#1e293b";ctx.beginPath();ctx.moveTo(plotW,0);ctx.lineTo(plotW,h);ctx.stroke();
+
+      slice.forEach((c,i)=>{const vh=(c.volume/(maxV||1))*(h*.12);ctx.fillStyle=c.close>=c.open?"rgba(16,185,129,.14)":"rgba(239,68,68,.14)";ctx.fillRect(xOf(i)+1,h-vh,Math.max(2,slotW*.72),vh);});
+      if(sc){const x0=xOf(liveIdx)+slotW*.4,y0=yOf(liveC.close),xE=xOf(liveIdx+20);ctx.fillStyle="rgba(56,189,248,.06)";ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(xE,yOf(liveC.close+ev.atr*3.2));ctx.lineTo(xE,yOf(liveC.close-ev.atr*3.2));ctx.closePath();ctx.fill();}
+
+      if(sz){
+        state.htfZones.forEach(hz=>{const y1=yOf(hz.hi),y2=yOf(hz.lo);if(y2<0||y1>h)return;const x0=xOf(Math.max(0,liveIdx-24));ctx.fillStyle="rgba(148,163,184,.16)";ctx.fillRect(x0,y1,plotW-x0,Math.max(8,y2-y1));ctx.fillStyle="#cbd5e1";ctx.font="bold 10px sans-serif";ctx.fillText("HTF Order Block",x0+6,y1+11);});
+        ev.smc.zones.forEach(z=>{const li=z.idx-startIdx;if(li<-4)return;const x=Math.max(4,xOf(li)),zw=Math.max(28,slotW*9),y1=yOf(z.hi),y2=yOf(z.lo);ctx.fillStyle="rgba(148,163,184,.22)";ctx.strokeStyle="rgba(148,163,184,.48)";ctx.fillRect(x,y1,zw,Math.max(6,y2-y1));ctx.strokeRect(x,y1,zw,Math.max(6,y2-y1));ctx.fillStyle="#e2e8f0";ctx.font="bold 9px sans-serif";ctx.fillText(z.lbl,x+3,y1+10);});
+        ev.smc.liqLines.forEach(lq=>{const li=lq.idx-startIdx;if(li<0)return;const x1=xOf(li)+slotW*.4,x2=xOf(liveIdx)+slotW*.4,y=yOf(lq.price);ctx.strokeStyle="rgba(226,232,240,.65)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,y-4);ctx.lineTo(x1,y);ctx.lineTo(x2,y);ctx.lineTo(x2,y-4);ctx.stroke();ctx.fillStyle="#e2e8f0";ctx.font="bold 10px sans-serif";ctx.fillText("LiQ",(x1+x2)/2-10,y-4);});
+        [ev.smc.bosLine,ev.smc.mssLine].filter(Boolean).forEach(b=>{const li=Math.max(0,b.idx-startIdx),x1=xOf(li),x2=xOf(liveIdx),y=yOf(b.price);ctx.strokeStyle="#38bdf8";ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#38bdf8";ctx.font="bold 10px sans-serif";ctx.fillText(b.lbl,(x1+x2)/2,y-4);});
+      }
+
+      if(se&&ind){
+        const dl=(arr,col)=>{ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.beginPath();let s=false;for(let i=0;i<slice.length;i++){const v=arr[startIdx+i];if(v==null)continue;const x=xOf(i)+slotW*.4,y=yOf(v);if(!s){ctx.moveTo(x,y);s=true;}else ctx.lineTo(x,y);}ctx.stroke();};
+        dl(ind.ema20,"rgba(56,189,248,.75)");dl(ind.ema50,"rgba(168,85,247,.75)");
+        const vp=calcVolumeProfile(slice,20),py=yOf(vp.poc);ctx.strokeStyle="rgba(245,158,11,.55)";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(plotW,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#f59e0b";ctx.font="9px monospace";ctx.fillText("POC "+fmt(vp.poc),8,py-3);
+      }
+
+      slice.forEach((c,i)=>{const x=xOf(i),bull=c.close>=c.open,col=bull?"#10b981":"#ef4444";ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+slotW*.38,yOf(c.high));ctx.lineTo(x+slotW*.38,yOf(c.low));ctx.stroke();const t=yOf(Math.max(c.open,c.close)),b=yOf(Math.min(c.open,c.close));ctx.fillRect(x+1,t,Math.max(2,slotW*.72),Math.max(1.5,b-t));});
+
+      if(st){
+        const bx=xOf(liveIdx+2),bw=slotW*(futureSlots-3),yEn=yOf(ev.entry),ySl=yOf(ev.sl),yTp=yOf(ev.tp2),yTp1=yOf(ev.tp1);
+        const sTop=Math.min(yEn,ySl),sH=Math.max(8,Math.abs(ySl-yEn));ctx.fillStyle="rgba(239,68,68,.26)";ctx.fillRect(bx,sTop,bw,sH);ctx.strokeStyle="#ef4444";ctx.lineWidth=1.8;ctx.strokeRect(bx,sTop,bw,sH);
+        ctx.fillStyle="#fca5a5";ctx.font="bold 11px sans-serif";ctx.fillText(`SL ${fmt(ev.sl)}`,bx+6,ev.biasDir==="SHORT"?sTop+14:sTop+sH-6);
+        const tTop=Math.min(yEn,yTp),tH=Math.max(12,Math.abs(yTp-yEn));ctx.fillStyle="rgba(20,184,166,.24)";ctx.fillRect(bx,tTop,bw,tH);ctx.strokeStyle="#14b8a6";ctx.lineWidth=1.8;ctx.strokeRect(bx,tTop,bw,tH);
+        ctx.setLineDash([4,4]);ctx.strokeStyle="rgba(56,189,248,.9)";ctx.beginPath();ctx.moveTo(bx,yTp1);ctx.lineTo(bx+bw,yTp1);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle="#5eead4";ctx.fillText(`TP1 ${fmt(ev.tp1)}`,bx+6,yTp1-4);ctx.fillText(`TP2 ${fmt(ev.tp2)} (1:${ev.rr.toFixed(1)})`,bx+6,ev.biasDir==="SHORT"?tTop+tH-7:tTop+14);
+        ctx.fillStyle="#f1f5f9";ctx.fillText(`${ev.signal==="GÖZLƏ"?"MEYİL ("+ev.biasDir+")":ev.signal} ${fmt(ev.entry)}`,bx+6,yEn-4);
+        const tag=(p,col)=>{const y=yOf(p);if(y<10||y>h-10)return;ctx.fillStyle=col;ctx.fillRect(plotW+1,y-9,axisW-2,17);ctx.fillStyle="#fff";ctx.font="bold 10px monospace";ctx.fillText(fmt(p),plotW+5,y+3);};
+        tag(ev.tp2,"#0d9488");tag(ev.tp1,"#0284c7");tag(ev.sl,"#dc2626");
+      }
+
+      if(sg){
+        let gp=liveC.close;const sd=(ev.tp1-liveC.close)/5;
+        for(let g=1;g<=4;g++){
+          const gx=xOf(liveIdx+g*1.3),o=gp,c2=gp+sd*(g===2?-.35:1.1),hi=Math.max(o,c2)+ev.atr*.4,lo=Math.min(o,c2)-ev.atr*.4,bull=c2>=o;
+          ctx.strokeStyle=bull?"rgba(16,185,129,.5)":"rgba(239,68,68,.5)";ctx.fillStyle=bull?"rgba(16,185,129,.22)":"rgba(239,68,68,.22)";
+          ctx.setLineDash([2,2]);ctx.beginPath();ctx.moveTo(gx+slotW*.38,yOf(hi));ctx.lineTo(gx+slotW*.38,yOf(lo));ctx.stroke();
+          ctx.fillRect(gx+1,yOf(Math.max(o,c2)),Math.max(3,slotW*.7),Math.max(3,Math.abs(yOf(c2)-yOf(o))));
+          ctx.strokeRect(gx+1,yOf(Math.max(o,c2)),Math.max(3,slotW*.7),Math.max(3,Math.abs(yOf(c2)-yOf(o))));ctx.setLineDash([]);gp=c2;
+        }
+      }
+
+      if(sr){
+        const vp=ev.smc.pivots.filter(p=>p.idx>=startIdx);ctx.strokeStyle="#f97316";ctx.lineWidth=2.6;ctx.lineJoin="round";ctx.beginPath();
+        if(vp.length){vp.forEach((p,i)=>{const px=xOf(p.idx-startIdx)+slotW*.4,py=yOf(p.price);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.lineTo(xOf(liveIdx)+slotW*.4,yOf(liveC.close));}
+        else ctx.moveTo(xOf(liveIdx)+slotW*.4,yOf(liveC.close));
+        const pts=[{x:xOf(liveIdx+3),y:yOf(ev.entry)},{x:xOf(liveIdx+8),y:yOf(ev.tp1)},{x:xOf(liveIdx+12),y:yOf((ev.entry+ev.tp1)/2)},{x:xOf(liveIdx+18),y:yOf(ev.tp2)}];
+        pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();ctx.fillStyle="#fb923c";pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();});
+        ctx.strokeStyle="rgba(245,158,11,.65)";ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(xOf(liveIdx)+slotW*.4,yOf(liveC.close));ctx.lineTo(xOf(liveIdx+6),yOf(ev.sl));ctx.stroke();ctx.setLineDash([]);
+      }
+
+      const cy=yOf(liveC.close),left=Math.max(0,liveC.closeTime-Date.now()),cd=`${String(Math.floor(left/60000)).padStart(2,"0")}:${String(Math.floor((left%60000)/1000)).padStart(2,"0")}`;
+      ctx.strokeStyle="#10b981";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(plotW,cy);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#059669";ctx.fillRect(plotW+1,cy-15,axisW-2,30);ctx.fillStyle="#fff";ctx.font="bold 11px monospace";ctx.fillText(fmt(liveC.close),plotW+5,cy-2);ctx.font="10px monospace";ctx.fillText(cd,plotW+5,cy+11);
+
+      if(state.hoverIdx!=null&&state.hoverIdx>=0&&state.hoverIdx<slice.length){
+        const hx=xOf(state.hoverIdx)+slotW*.38,hc=slice[state.hoverIdx];
+        ctx.strokeStyle="rgba(148,163,184,.5)";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,0);ctx.lineTo(hx,h);
+        if(state.hoverY!=null){ctx.moveTo(0,state.hoverY);ctx.lineTo(plotW,state.hoverY);}ctx.stroke();ctx.setLineDash([]);
+        document.getElementById("chartHoverOhlc").textContent=`O:${fmt(hc.open)} H:${fmt(hc.high)} L:${fmt(hc.low)} C:${fmt(hc.close)} V:${hc.volume.toFixed(1)}`;
+      }
+    }
+
+    const chartCv=document.getElementById("mainChartCanvas");
+    function handlePointer(cx,cy){const r=chartCv.getBoundingClientRect(),x=cx-r.left,y=cy-r.top,vn=parseInt(document.getElementById("candleZoomSel").value,10),sw=(r.width-78)/(Math.min(vn,state.candles.length)+22),idx=Math.floor((x-8)/sw);state.hoverIdx=(idx>=0&&idx<Math.min(vn,state.candles.length))?idx:null;state.hoverY=(y>=0&&y<=r.height)?y:null;drawMainChart();}
+    chartCv.addEventListener("mousemove",e=>handlePointer(e.clientX,e.clientY));
+    chartCv.addEventListener("touchmove",e=>{if(e.touches[0])handlePointer(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+    chartCv.addEventListener("mouseleave",()=>{state.hoverIdx=null;state.hoverY=null;drawMainChart();});
+    ["tgZones","tgTpSl","tgRoute","tgGhost","tgCone","tgEma","candleZoomSel"].forEach(id=>document.getElementById(id).addEventListener("change",drawMainChart));
+    document.getElementById("fullscreenBtn").addEventListener("click",()=>{const sh=document.getElementById("chartShell");sh.classList.toggle("fullscreen");document.getElementById("fullscreenBtn").textContent=sh.classList.contains("fullscreen")?"✕ Çıx":"⛶ Tam Ekran";setTimeout(drawMainChart,60);});
+
+    // 7. THE BIGGER PICTURE + UI YENİLƏMƏ
+    function updatePositionSize(){
+      if(!state.lastEval)return;
+      const bal=Math.max(1,+document.getElementById("riskBalInput").value||1000),pct=Math.max(.1,+document.getElementById("riskPctInput").value||1);
+      const rUsd=bal*(pct/100),slD=Math.abs(state.lastEval.entry-state.lastEval.sl)||state.lastEval.atr,u=rUsd/slD;
+      document.getElementById("posSizeOut").textContent=`${u.toFixed(4)} ədəd ($${(u*state.lastEval.entry).toFixed(0)} | Risk: $${rUsd.toFixed(1)})`;
+    }
+    ["riskBalInput","riskPctInput"].forEach(id=>document.getElementById(id).addEventListener("input",updatePositionSize));
+
+    function renderBiggerPicture(ev,cs){
+      const vp=calcVolumeProfile(cs.slice(-100),20),live=cs[cs.length-1],tp=(live.takerBuyBase/(live.volume||1))*100;
+      const h=new Date().getUTCHours(),sess=(h>=12&&h<16)?"London/NY Kəsişmə":(h>=7&&h<16)?"London Aktiv":(h>=12&&h<21)?"New York Aktiv":"Asiya Sessiyası";
+      const rows=[
+        {k:"1. Makro & HTF",v:`${state.htfLabel}: ${state.htfDir>0?"Bullish":state.htfDir<0?"Bearish":"Neytral"} | D1: ${state.d1Low?fmt(state.d1Low):"--"}–${state.d1High?fmt(state.d1High):"--"}`,c:state.htfDir>0?"bull":state.htfDir<0?"bear":"neut"},
+        {k:"2. Sessiya & ATR",v:`${sess} • ATR: ${fmt(ev.atr)} (${ev.atrPct.toFixed(2)}%)`,c:"neut"},
+        {k:"3. Volume Profile",v:`POC: ${fmt(vp.poc)} | VAH: ${fmt(vp.vah)} | VAL: ${fmt(vp.val)}`,c:live.close>=vp.poc?"bull":"bear"},
+        {k:"4. SMC/ICT Struktur",v:`${ev.smc.structure} • ${ev.smc.obType} • ${ev.smc.fvg}`,c:ev.biasDir==="LONG"?"bull":"bear"},
+        {k:"5. Taker Order Flow",v:`${tp.toFixed(1)}% Alış / ${(100-tp).toFixed(1)}% Satış`,c:tp>=53?"bull":tp<=47?"bear":"neut"},
+        {k:"6. İcra & Risk Planı",v:`${ev.signal} (${ev.grade}) • R:R 1:${ev.rr.toFixed(2)} • Inv: ${fmt(ev.sl)}`,c:ev.signal==="LONG"?"bull":ev.signal==="SHORT"?"bear":"neut"}
+      ];
+      const box=document.getElementById("biggerPictureBox");box.innerHTML="";
+      rows.forEach(r=>{const d=document.createElement("div");d.className=`funnel-step ${r.c}`;d.innerHTML=`<b>${r.k}</b><span class="mono">${r.v}</span>`;box.appendChild(d);});
+    }
+
+    function recomputeActiveUI(){
+      const cs=state.candles;if(cs.length<30)return;
+      const ind=prepareIndicators(cs),ev=evaluateAt(cs,ind,cs.length-2,state.htfDir),live=cs[cs.length-1];
+      state.lastEval=ev;state.lastInd=ind;
+      const sb=document.getElementById("chartSignalBadge");sb.className="badge "+(ev.signal==="LONG"?"b-long":ev.signal==="SHORT"?"b-short":"b-wait");
+      sb.textContent=ev.signal==="GÖZLƏ"?`GÖZLƏ (Meyil: ${ev.biasDir})`:ev.signal;
+      document.getElementById("setupGradeBadge").textContent=`Setup: ${ev.grade}`;
+      const hb=document.getElementById("htfAlignBadge"),al=(state.htfDir>0&&ev.biasDir==="LONG")||(state.htfDir<0&&ev.biasDir==="SHORT");
+      hb.className="badge "+(al?"b-long":state.htfDir===0?"b-info":"b-wait");
+      hb.textContent=`HTF(${state.htfLabel}): ${state.htfDir>0?"LONG":state.htfDir<0?"SHORT":"Neytral"} ${al?"✅":"⚠️"}`;
+
+      document.getElementById("barLong").style.width=ev.longProb+"%";document.getElementById("barWait").style.width=ev.uncertProb+"%";document.getElementById("barShort").style.width=ev.shortProb+"%";
+      document.getElementById("lblLongProb").textContent=`LONG: ${ev.longProb}%`;document.getElementById("lblUncert").textContent=`Qeyri-müəyyənlik: ${ev.uncertProb}%`;document.getElementById("lblShortProb").textContent=`SHORT: ${ev.shortProb}%`;
+      document.getElementById("fcStrongUp").textContent=ev.strongUpProb+"%";document.getElementById("fcStrongDown").textContent=ev.strongDownProb+"%";
+      document.getElementById("fcEntry").textContent=fmt(ev.entry);document.getElementById("fcSl").textContent=fmt(ev.sl);
+      document.getElementById("fcTp").textContent=`${fmt(ev.tp1)} / ${fmt(ev.tp2)}`;document.getElementById("fcRr").textContent=`1:${ev.rr.toFixed(2)}`;
+      document.getElementById("fcBodyRange").textContent=`${fmt(live.open-ev.atr*.7)}–${fmt(live.open+ev.atr*.7)}`;document.getElementById("fcInv").textContent=fmt(ev.invalidation);
+      updatePositionSize();renderBiggerPicture(ev,cs);
+
+      if(ev.signal!=="GÖZLƏ"&&!state.watchedSignal&&state.dismissedCandle!==live.openTime){
+        state.watchedSignal={symbol:state.symbol,tf:state.tf,dir:ev.signal,entry:ev.entry,sl:ev.sl,tp1:ev.tp1,reversedAlerted:false};
+      }
+      checkLiveReversalGuard(live);drawMainChart();recordAndVerifyForecast(state.symbol,state.tf,live.openTime,ev,cs);renderIndicatorsTable(cs,ind,cs.length-2,ev);renderSessionVolatility(cs);
+    }
+
+    async function loadSelectedSymbol(){
+      const tfo=TIMEFRAMES.find(t=>t.id===state.tf)||TIMEFRAMES[1];
+      document.getElementById("chartTitleBadge").textContent=`${state.symbol==="PAXGUSDT"?"PAXGUSDT (QIZIL/XAU)":state.symbol} • ${tfo.label}`;
+      document.getElementById("ofSymbolTitle").textContent=state.symbol;
+      state.watchedSignal=null;
+      try{
+        const[cs,htfCs,d1Cs]=await Promise.all([fetchKlines(state.symbol,state.tf,250),fetchKlines(state.symbol,tfo.htf,120),fetchKlines(state.symbol,"1d",5)]);
+        state.candles=cs;
+        const htfInd=prepareIndicators(htfCs),htfEv=evaluateAt(htfCs,htfInd,htfCs.length-2,0);
+        state.htfDir=htfEv.score>=12?1:htfEv.score<=-12?-1:0;
+        state.htfLabel=(TIMEFRAMES.find(t=>t.id===tfo.htf)||{}).label||tfo.htf;
+        state.htfZones=htfEv.smc.zones.filter(z=>z.lbl==="OB/POI").slice(-2);
+        if(d1Cs.length){const ld=d1Cs[d1Cs.length-1];state.d1High=ld.high;state.d1Low=ld.low;}
+        recomputeActiveUI();loadOrderFlow();connectLiveWS(state.symbol,state.tf);
+      }catch{setConn(false,"API Xətası");}
+    }
+
+    function recordAndVerifyForecast(sym,tf,ot,ev,cs){
+      let chg=false;
+      state.forecasts.forEach(fc=>{if(fc.status==="Gözlənilir"&&fc.symbol===sym&&fc.tf===tf){const m=cs.find((c,i)=>c.openTime===fc.openTime&&i<cs.length-1);if(m){const act=m.close>=m.open?"LONG":"SHORT";fc.closePrice=m.close;fc.openPrice=m.open;fc.status=fc.predSignal===act?"Düzgün ✅":"Yanlış ❌";chg=true;}}});
+      if(!state.forecasts.some(f=>f.symbol===sym&&f.tf===tf&&f.openTime===ot)&&ev.signal!=="GÖZLƏ"){
+        state.forecasts.unshift({symbol:sym,tf,openTime:ot,timeStr:new Date(ot).toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"}),predSignal:ev.signal,openPrice:cs[cs.length-1].open,closePrice:null,status:"Gözlənilir"});
+        if(state.forecasts.length>35)state.forecasts.pop();chg=true;
+      }
+      if(chg)store.set("wolf_forecasts",JSON.stringify(state.forecasts));
+      const tb=document.getElementById("fcHistoryBody");tb.innerHTML="";let w=0,t=0;
+      state.forecasts.forEach(f=>{if(f.status.includes("Düzgün")){w++;t++;}else if(f.status.includes("Yanlış"))t++;const tr=document.createElement("tr");tr.innerHTML=`<td>${f.timeStr}</td><td><b>${f.symbol}</b> (${f.tf})</td><td><span class="badge ${f.predSignal==="LONG"?"b-long":"b-short"}">${f.predSignal}</span></td><td class="mono">${fmt(f.openPrice)} → ${f.closePrice?fmt(f.closePrice):"..."}</td><td>${f.status}</td>`;tb.appendChild(tr);});
+      if(!state.forecasts.length)tb.innerHTML=`<tr><td colspan="5" class="muted">Yeni proqnoz gözlənilir...</td></tr>`;
+      document.getElementById("fcAccuracyBadge").textContent=t>0?`Dəqiqlik: ${((w/t)*100).toFixed(1)}% (${w}/${t})`:"Dəqiqlik: Yoxlanılır";
+    }
+    setInterval(()=>{if(!state.candles.length)return;const left=Math.max(0,state.candles[state.candles.length-1].closeTime-Date.now());document.getElementById("candleCountdown").textContent=`Şam: ${String(Math.floor(left/60000)).padStart(2,"0")}:${String(Math.floor((left%60000)/1000)).padStart(2,"0")}`;},1000);
+
+    // 8. Skaner (400+ Cütlük)
+    async function loadAllMarketTickers(){
+      const tickers=await fetchBinance("/api/v3/ticker/24hr");
+      const all=tickers.filter(t=>t.symbol.endsWith("USDT")&&!t.symbol.endsWith("UPUSDT")&&!t.symbol.endsWith("DOWNUSDT")&&+t.quoteVolume>100000).sort((a,b)=>+b.quoteVolume-+a.quoteVolume);
+      state.allPairs=all;document.getElementById("allPairsCountBadge").textContent=`${all.length} cütlük`;
+      const dl=document.getElementById("allPairsDatalist"),sel=document.getElementById("symbolSelect"),prev=state.symbol;dl.innerHTML="";sel.innerHTML="";
+      const paxg=all.find(x=>x.symbol==="PAXGUSDT");if(paxg){const o=document.createElement("option");o.value="PAXGUSDT";o.textContent="PAXGUSDT (Qızıl / XAU)";sel.appendChild(o);}
+      all.forEach(t=>{const do1=document.createElement("option");do1.value=t.symbol;dl.appendChild(do1);if(t.symbol!=="PAXGUSDT"){const o=document.createElement("option");o.value=t.symbol;o.textContent=t.symbol;sel.appendChild(o);}});
+      if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+      const se=document.getElementById("tickerStrip");se.innerHTML="";
+      ["PAXGUSDT","BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","EURUSDT"].forEach(id=>{
+        const t=all.find(x=>x.symbol===id);if(!t)return;const chg=+t.priceChangePercent,sp=document.createElement("span");sp.className="ticker-item";
+        sp.innerHTML=`<b>${id==="PAXGUSDT"?"GOLD (PAXG)":id.replace("USDT","")}</b> <span class="mono">${fmt(+t.lastPrice)}</span> <span style="color:${chg>=0?"var(--long)":"var(--short)"}">${chg>=0?"+":""}${chg.toFixed(2)}%</span>`;
+        sp.addEventListener("click",()=>{state.symbol=id;sel.value=id;loadSelectedSymbol();switchView("chartView");});se.appendChild(sp);
+      });
+    }
+
+    async function runMarketScanner(){
+      if(state.scanning)return;state.scanning=true;
+      const pW=document.getElementById("scanProgressWrap"),pF=document.getElementById("scanProgressFill");pW.style.display="block";pF.style.width="4%";
+      try{
+        if(!state.allPairs.length)await loadAllMarketTickers();
+        const mode=document.getElementById("scanModeSelect").value,lim=mode==="ALL"?state.allPairs.length:parseInt(mode,10);
+        const paxg=state.allPairs.find(x=>x.symbol==="PAXGUSDT"),list=paxg?[paxg,...state.allPairs.filter(x=>x.symbol!=="PAXGUSDT").slice(0,lim-1)]:state.allPairs.slice(0,lim),res=[];
+        for(let i=0;i<list.length;i+=8){
+          const ch=await Promise.all(list.slice(i,i+8).map(async t=>{try{const cs=await fetchKlines(t.symbol,state.tf,110),ind=prepareIndicators(cs),ev=evaluateAt(cs,ind,cs.length-2,0);return{symbol:t.symbol,chg:+t.priceChangePercent,qv:+t.quoteVolume,ev,live:cs[cs.length-1].close};}catch{return null;}}));
+          ch.forEach(x=>{if(x)res.push(x);});pF.style.width=Math.min(100,Math.round(((i+8)/list.length)*100))+"%";
+        }
+        res.sort((a,b)=>{const aa=a.ev.signal!=="GÖZLƏ"?1:0,bb=b.ev.signal!=="GÖZLƏ"?1:0;return aa!==bb?bb-aa:Math.abs(b.ev.score)-Math.abs(a.ev.score);});
+        state.scanResults=res;renderScannerTable();updateSmartComparison(res);checkCrossMarketAlerts(res);
+      }catch{}finally{state.scanning=false;setTimeout(()=>{pW.style.display="none";},450);}
+    }
+
+    function renderScannerTable(){
+      const flt=document.getElementById("scanFilterSelect").value,tb=document.getElementById("scannerTableBody");tb.innerHTML="";
+      const items=state.scanResults.filter(r=>flt==="ALL"||(flt==="SIGNALS"&&r.ev.signal!=="GÖZLƏ")||r.ev.signal===flt);
+      if(!items.length){tb.innerHTML=`<tr><td colspan="12" class="muted">Uyğun siqnal yoxdur.</td></tr>`;return;}
+      items.forEach(r=>{
+        const tr=document.createElement("tr");tr.className="click-row";
+        tr.addEventListener("click",()=>{state.symbol=r.symbol;document.getElementById("symbolSelect").value=r.symbol;loadSelectedSymbol();switchView("chartView");});
+        const cls=r.ev.signal==="LONG"?"b-long":r.ev.signal==="SHORT"?"b-short":"b-wait";
+        tr.innerHTML=`<td><b>${r.symbol==="PAXGUSDT"?"PAXGUSDT (QIZIL)":r.symbol}</b></td><td class="mono">${fmt(r.live)}</td><td style="color:${r.chg>=0?"var(--long)":"var(--short)"}">${r.chg>=0?"+":""}${r.chg.toFixed(2)}%</td><td>${(r.qv/1e6).toFixed(1)}M$</td><td><span class="badge ${cls}">${r.ev.signal}</span></td><td><span style="color:var(--long)">${r.ev.longProb}%</span> / <span style="color:var(--short)">${r.ev.shortProb}%</span></td><td>${r.ev.trendState}</td><td class="mono">${fmt(r.ev.entry)}</td><td class="mono" style="color:var(--short)">${fmt(r.ev.sl)}</td><td class="mono" style="color:var(--tp)">${fmt(r.ev.tp1)} / ${fmt(r.ev.tp2)}</td><td><b>1:${r.ev.rr.toFixed(1)}</b></td><td>${r.ev.smc.sweep!=="Yoxdur"?"⚡Sweep":r.ev.smc.structure}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    function updateSmartComparison(res){
+      const bl=res.find(r=>r.ev.signal==="LONG"),bs=res.find(r=>r.ev.signal==="SHORT"),br=[...res].filter(r=>r.ev.signal!=="GÖZLƏ").sort((a,b)=>b.ev.rr-a.ev.rr)[0];
+      const lr=[...res].sort((a,b)=>a.ev.atrPct-b.ev.atrPct)[0],fr=res.find(r=>r.ev.trendState.includes("Yeni")),sw=res.find(r=>r.ev.smc.sweep!=="Yoxdur");
+      document.getElementById("cmpBestLong").textContent=bl?`${bl.symbol} (${bl.ev.longProb}%)`:"Gözləyin";
+      document.getElementById("cmpBestShort").textContent=bs?`${bs.symbol} (${bs.ev.shortProb}%)`:"Gözləyin";
+      document.getElementById("cmpBestRR").textContent=br?`${br.symbol} (1:${br.ev.rr.toFixed(1)})`:"--";
+      document.getElementById("cmpLowRisk").textContent=lr?`${lr.symbol} (${lr.ev.atrPct.toFixed(2)}%)`:"--";
+      document.getElementById("cmpFreshTrend").textContent=fr?`${fr.symbol} (${fr.ev.signal})`:"--";
+      document.getElementById("cmpSweep").textContent=sw?`${sw.symbol}`:"Yoxdur";
+    }
+
+    // 9. İndikatorlar, 9 TF, Order Flow, Sessiyalar, Backtest
+    function renderIndicatorsTable(cs,ind,idx,ev){
+      const tb=document.getElementById("indicatorsTableBody");tb.innerHTML="";
+      const st=Math.max(35,idx-80),hits=new Array(ev.factors.length).fill(0),tots=new Array(ev.factors.length).fill(0);
+      for(let i=st;i<idx;i++){const pe=evaluateAt(cs,ind,i,0),up=cs[i+1].close>cs[i+1].open;pe.factors.forEach((f,fi)=>{if(f.dir!==0&&tots[fi]!==undefined){tots[fi]++;if((f.dir>0&&up)||(f.dir<0&&!up))hits[fi]++;}});}
+      ev.factors.forEach((f,fi)=>{const tr=document.createElement("tr"),db=f.dir>0?`<span class="badge b-long">LONG</span>`:f.dir<0?`<span class="badge b-short">SHORT</span>`:`<span class="badge b-wait">Neytral</span>`;tr.innerHTML=`<td><b>${f.name}</b></td><td>${f.cat}</td><td class="mono">${f.val}</td><td>${db}</td><td>${tots[fi]?((hits[fi]/tots[fi])*100).toFixed(1)+"%":"—"}</td>`;tb.appendChild(tr);});
+    }
+    document.getElementById("scanAllTfBtn").addEventListener("click",async()=>{
+      const tb=document.getElementById("mtfTableBody");tb.innerHTML=`<tr><td colspan="8" class="muted">9 TF hesablanır...</td></tr>`;
+      const rows=await Promise.all(TIMEFRAMES.map(async tf=>{try{const cs=await fetchKlines(state.symbol,tf.id,120),ind=prepareIndicators(cs),ev=evaluateAt(cs,ind,cs.length-2,0);return{tf,ev,st:ind.st.trend[cs.length-2]};}catch{return null;}}));
+      tb.innerHTML="";rows.filter(Boolean).forEach(r=>{const cls=r.ev.signal==="LONG"?"b-long":r.ev.signal==="SHORT"?"b-short":"b-wait";const tr=document.createElement("tr");tr.innerHTML=`<td><b>${r.tf.label}</b></td><td><span class="badge ${cls}">${r.ev.signal}</span></td><td style="color:var(--long)">${r.ev.longProb}%</td><td style="color:var(--short)">${r.ev.shortProb}%</td><td class="mono">${fmt(r.ev.atr)}</td><td>RSI: ${r.ev.rsi?r.ev.rsi.toFixed(1):"--"} • ${r.st===1?"ST↑":"ST↓"}</td><td class="mono" style="color:var(--short)">${fmt(r.ev.sl)}</td><td class="mono" style="color:var(--tp)">${fmt(r.ev.tp1)}</td>`;tb.appendChild(tr);});
+    });
+
+    async function loadOrderFlow(){
+      try{
+        const[depth,agg]=await Promise.all([fetchBinance(`/api/v3/depth?symbol=${state.symbol}&limit=100`),fetchBinance(`/api/v3/aggTrades?symbol=${state.symbol}&limit=500`)]);
+        let bv=0,sv=0;agg.forEach(t=>{const q=+t.q;if(t.m)sv+=q;else bv+=q;});const dl=bv-sv;
+        document.getElementById("ofBuyVol").textContent=bv.toFixed(2);document.getElementById("ofSellVol").textContent=sv.toFixed(2);
+        const de=document.getElementById("ofDelta");de.textContent=(dl>=0?"+":"")+dl.toFixed(2);de.style.color=dl>=0?"var(--long)":"var(--short)";
+        const bids=depth.bids.map(([p,q])=>({p:+p,q:+q})),asks=depth.asks.map(([p,q])=>({p:+p,q:+q}));
+        const tb=bids.reduce((s,b)=>s+b.q,0),ta=asks.reduce((s,a)=>s+a.q,0),imb=((tb-ta)/(tb+ta||1))*100;
+        const ie=document.getElementById("ofImbalance");ie.textContent=`${imb>=0?"+":""}${imb.toFixed(1)}%`;ie.style.color=imb>=0?"var(--long)":"var(--short)";
+        if(state.candles.length){const vp=calcVolumeProfile(state.candles.slice(-120),24);document.getElementById("ofPoc").textContent=fmt(vp.poc);document.getElementById("ofVa").textContent=`${fmt(vp.val)}–${fmt(vp.vah)}`;}
+        const ab=tb/(bids.length||1),aa=ta/(asks.length||1),bb=bids.filter(b=>b.q>ab*2.5).slice(0,3),ba=asks.filter(a=>a.q>aa*2.5).slice(0,3);
+        document.getElementById("wallsList").innerHTML=`<div><b style="color:var(--long)">Alış Divarları:</b> ${bb.map(b=>`${fmt(b.p)} (${b.q.toFixed(2)})`).join(" | ")||"Normal"}</div><div style="margin-top:3px;"><b style="color:var(--short)">Satış Divarları:</b> ${ba.map(a=>`${fmt(a.p)} (${a.q.toFixed(2)})`).join(" | ")||"Normal"}</div>`;
+        const cv=document.getElementById("heatmapCanvas"),dpr=window.devicePixelRatio||1,w=cv.clientWidth||450,h=260;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+        const all=[...bids.slice(0,35).map(b=>({...b,s:"B"})),...asks.slice(0,35).map(a=>({...a,s:"A"}))].sort((a,b)=>b.p-a.p),mq=Math.max(...all.map(x=>x.q),1),rh=h/(all.length||1);
+        all.forEach((l,i)=>{const y=i*rh,rt=l.q/mq;ctx.fillStyle=l.s==="B"?`rgba(16,185,129,${.2+rt*.8})`:`rgba(239,68,68,${.2+rt*.8})`;ctx.fillRect(95,y,rt*(w-105),Math.max(1.5,rh-.5));if(i%5===0||rt>.65){ctx.fillStyle="#cbd5e1";ctx.font="10px monospace";ctx.fillText(fmt(l.p),6,y+rh*.8);}});
+      }catch{}
+    }
+    document.getElementById("refreshOfBtn").addEventListener("click",loadOrderFlow);
+
+    function addAlert(type,title,msg){
+      const time=new Date().toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"}),key=title+msg.slice(0,18);
+      if(state.alerts.some(a=>a.key===key&&a.time===time))return;
+      state.alerts.unshift({type,title,msg,time,key});if(state.alerts.length>45)state.alerts.pop();
+      store.set("wolf_alerts",JSON.stringify(state.alerts));renderAlerts();playBeep();
+      if("Notification"in window&&Notification.permission==="granted")new Notification("WOLF CROWN: "+title,{body:msg});
+    }
+    function checkCrossMarketAlerts(res){res.slice(0,10).forEach(r=>{if(r.ev.signal!=="GÖZLƏ"&&Math.abs(r.ev.score)>=36)addAlert(r.ev.signal.toLowerCase(),`${r.symbol} ${r.ev.signal}`,`Giriş: ${fmt(r.ev.entry)} | SL: ${fmt(r.ev.sl)} | TP1: ${fmt(r.ev.tp1)}`);if(r.ev.smc.sweep!=="Yoxdur")addAlert("warn",`${r.symbol} ${r.ev.smc.sweep}`,`Qiymət: ${fmt(r.live)}`);});}
+    function renderAlerts(){const b=document.getElementById("alertsFeed");b.innerHTML=state.alerts.length?"":`<div class="muted">Hələ xəbərdarlıq yoxdur.</div>`;state.alerts.forEach(a=>{const d=document.createElement("div");d.className=`alert-item ${a.type}`;d.innerHTML=`<b>[${a.time}] ${a.title}</b><br><span class="muted">${a.msg}</span>`;b.appendChild(d);});}
+    function renderActiveTrades(){const b=document.getElementById("activeTradesBox");b.innerHTML=state.activeTrades.length?"":`<div class="muted">Aktiv əməliyyat yoxdur.</div>`;state.activeTrades.forEach((t,i)=>{const d=document.createElement("div");d.className="stat-box";d.style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;";d.innerHTML=`<span><b>${t.sym}</b> <span class="badge ${t.dir==="LONG"?"b-long":"b-short"}">${t.dir}</span> ${t.entry}</span><button onclick="removeTrade(${i})">✕</button>`;b.appendChild(d);});}
+    window.removeTrade=i=>{state.activeTrades.splice(i,1);store.set("wolf_trades",JSON.stringify(state.activeTrades));renderActiveTrades();};
+    document.getElementById("saveTradeBtn").addEventListener("click",()=>{const sym=document.getElementById("activeTradeSym").value.trim().toUpperCase(),dir=document.getElementById("activeTradeDir").value,entry=document.getElementById("activeTradeEntry").value.trim()||"Bazar";if(!sym)return;state.activeTrades.push({sym,dir,entry});store.set("wolf_trades",JSON.stringify(state.activeTrades));document.getElementById("activeTradeSym").value="";renderActiveTrades();});
+    document.getElementById("clearAlertsBtn").addEventListener("click",()=>{state.alerts=[];store.set("wolf_alerts","[]");renderAlerts();});
+    document.getElementById("soundToggleBtn").addEventListener("click",e=>{state.soundOn=!state.soundOn;e.target.textContent=state.soundOn?"🔊 Səs":"🔇 Səssiz";});
+    document.getElementById("notifPermBtn").addEventListener("click",async()=>{if(!("Notification"in window))return alert("Dəstəklənmir.");const p=await Notification.requestPermission();alert(p==="granted"?"Bildirişlər aktivdir!":"İcazə verilmədi.");});
+
+    function renderSessions(){
+      const h=new Date().getUTCHours(),ss=[{n:"Asiya (Tokyo)",o:0,c:9,b:"04:00–13:00"},{n:"London (Qızıl & FX)",o:7,c:16,b:"11:00–20:00"},{n:"New York (Qızıl & Kripto)",o:12,c:21,b:"16:00–01:00"},{n:"London/NY Üst-Üstə",o:12,c:16,b:"16:00–20:00"}];
+      const box=document.getElementById("sessionsBox");box.innerHTML="";
+      ss.forEach(s=>{const act=h>=s.o&&h<s.c,d=document.createElement("div");d.className="stat-box";d.style="display:flex;justify-content:space-between;align-items:center;";d.innerHTML=`<span><b>${s.n}</b> <small class="muted">(${s.b})</small></span><span class="badge ${act?"b-long":"b-wait"}">${act?"AKTİV":"Qapalı"}</span>`;box.appendChild(d);});
+    }
+    function renderSessionVolatility(cs){
+      const hr=new Array(24).fill(0),cn=new Array(24).fill(0);cs.slice(-120).forEach(c=>{const h=new Date(c.openTime).getHours();hr[h]+=((c.high-c.low)/c.open)*100;cn[h]++;});
+      const avg=hr.map((v,i)=>cn[i]?v/cn[i]:0),mx=Math.max(...avg,.01),cv=document.getElementById("sessionVolCanvas"),dpr=window.devicePixelRatio||1,w=cv.clientWidth||450,h=150;
+      cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+      const bw=(w-20)/24;avg.forEach((v,i)=>{const bh=(v/mx)*(h-28);ctx.fillStyle=v>mx*.7?"#0ea5e9":"#334155";ctx.fillRect(10+i*bw+1,h-18-bh,Math.max(2,bw-3),bh);if(i%3===0){ctx.fillStyle="#94a3b8";ctx.font="9px sans-serif";ctx.fillText(String(i).padStart(2,"0"),10+i*bw,h-5);}});
+    }
+
+    document.getElementById("runBacktestBtn").addEventListener("click",async()=>{
+      document.getElementById("btSummary").textContent="300 şam sızmasız yoxlanılır...";
+      try{
+        const cs=await fetchKlines(state.symbol,state.tf,300),ind=prepareIndicators(cs);
+        let eq=100,pk=100,dd=0,w=0,l=0,gw=0,gl=0;const curve=[100];
+        for(let i=45;i<cs.length-15;i++){
+          const ev=evaluateAt(cs,ind,i,0);if(ev.signal==="GÖZLƏ")continue;
+          const en=ev.price,sl=ev.sl,tp=ev.tp1,risk=Math.abs(en-sl)||ev.atr;let r=0;
+          for(let j=i+1;j<Math.min(cs.length,i+25);j++){const c=cs[j];if(ev.signal==="LONG"){if(c.low<=sl){r=-1;break;}if(c.high>=tp){r=Math.abs(tp-en)/risk;break;}}else{if(c.high>=sl){r=-1;break;}if(c.low<=tp){r=Math.abs(en-tp)/risk;break;}}}
+          if(r!==0){const pnl=eq*.01*r;eq+=pnl;curve.push(eq);if(r>0){w++;gw+=pnl;}else{l++;gl+=Math.abs(pnl);}if(eq>pk)pk=eq;const d=(pk-eq)/pk*100;if(d>dd)dd=d;i+=4;}
+        }
+        const tot=w+l;
+        document.getElementById("btTrades").textContent=tot;document.getElementById("btWinRate").textContent=tot?((w/tot)*100).toFixed(1)+"%":"0%";
+        document.getElementById("btPf").textContent=gl>0?(gw/gl).toFixed(2):(gw>0?"∞":"0");document.getElementById("btDd").textContent=dd.toFixed(2)+"%";
+        document.getElementById("btSummary").textContent=`${state.symbol} (${state.tf}) — 1% risklə yekun balans: $${eq.toFixed(2)} (Başlanğıc: $100).`;
+        const cv=document.getElementById("equityCanvas"),dpr=window.devicePixelRatio||1,cw=cv.clientWidth||500,ch=140;cv.width=cw*dpr;cv.height=ch*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,cw,ch);
+        const minE=Math.min(...curve),maxE=Math.max(...curve),rng=maxE-minE||1;ctx.strokeStyle=eq>=100?"#10b981":"#ef4444";ctx.lineWidth=2;ctx.beginPath();
+        curve.forEach((v,i)=>{const x=10+(i/(curve.length-1||1))*(cw-20),y=ch-14-((v-minE)/rng)*(ch-28);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+      }catch{document.getElementById("btSummary").textContent="Backtest xətası.";}
+    });
+
+    // 10. Hadisələr və Başlatma
+    document.getElementById("mt5ConnectBtn").addEventListener("click",()=>{
+      const url=document.getElementById("mt5WsInput").value.trim(),b=document.getElementById("mt5StatusBadge");if(!url)return;b.textContent="Qoşulur...";
+      try{const ws=new WebSocket(url);ws.onopen=()=>{b.className="badge b-long";b.textContent="MT5 Bağlı";};ws.onerror=()=>{b.className="badge b-short";b.textContent="Xəta";};ws.onclose=()=>{b.className="badge b-wait";b.textContent="Bağlandı";};}catch{b.className="badge b-short";b.textContent="Keçərsiz URL";}
+    });
+    document.querySelectorAll(".tf-pill").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tf-pill").forEach(b=>b.classList.remove("active"));btn.classList.add("active");state.tf=btn.dataset.tf;loadSelectedSymbol();runMarketScanner();}));
+    document.getElementById("symbolSelect").addEventListener("change",e=>{state.symbol=e.target.value;loadSelectedSymbol();});
+    document.getElementById("pairSearchInput").addEventListener("change",e=>{const v=e.target.value.trim().toUpperCase();if(!v)return;state.symbol=v.endsWith("USDT")?v:v+"USDT";loadSelectedSymbol();switchView("chartView");});
+    document.getElementById("scanFilterSelect").addEventListener("change",renderScannerTable);
+    document.getElementById("startDeepScanBtn").addEventListener("click",runMarketScanner);
+    document.getElementById("refreshBtn").addEventListener("click",()=>{loadSelectedSymbol();runMarketScanner();});
+    document.getElementById("recalcIndBtn").addEventListener("click",()=>{state.params={rsi:+document.getElementById("pRsi").value||14,emaFast:+document.getElementById("pEmaFast").value||9,emaSlow:+document.getElementById("pEmaSlow").value||21,atr:+document.getElementById("pAtr").value||14};recomputeActiveUI();});
+    window.addEventListener("resize",()=>{if(state.candles.length)drawMainChart();});
+
+    renderAlerts();renderActiveTrades();renderSessions();
+    loadAllMarketTickers().then(()=>runMarketScanner());
+    loadSelectedSymbol();
+    setInterval(()=>{if(document.getElementById("autoScanChk").checked)runMarketScanner();renderSessions();},60000);
+  </script>
+</body>
+</html>
